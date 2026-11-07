@@ -219,6 +219,13 @@
   box-shadow:0 0 15px #0080ff;
 }
 
+#introLink{
+  background:#ffcc00;
+  color:black;
+  box-shadow:0 0 15px #ffcc00;
+  display:none;
+}
+
 /* ===== POCHETTE NUMBER ===== */
 .album-number{
   position:absolute;
@@ -267,47 +274,51 @@
     <a id="ytLink" target="_blank" href="#" title="YouTube">YT</a>
     <a id="guitarLink" target="_blank" href="#" title="Tablature guitare">GT</a>
     <a id="bassLink" target="_blank" href="#" title="Tablature basse">BS</a>
+    <a id="introLink" target="_blank" href="#" title="Intro">IN</a>
   </div>
   <div id="lyrics" class="lyrics"></div>
 </div>
 
-   <button id="backToTop">⬆ Retour en haut</button>
+   
+  <button id="backToTop">⬆ Retour en haut</button>
+  
 
   <script>
     const backToTopBtn = document.getElementById("backToTop");
-
+    
+    // Quand on clique → remonter en haut
     backToTopBtn.onclick = () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     const chansons = [
       { id: "chanson1", titre: "C.I.U. (Criminals in Uniform)", image: "s1.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
-      { id: "chanson2", titre: "Orgasmatron", image: "s1.jpg" },
-      { id: "chanson3", titre: "Arise", image: "s3.jpg" },
-      { id: "chanson4", titre: "Dead Embryonic Cells", image: "s3.jpg" },
-      { id: "chanson5", titre: "Desperate Cry", image: "s3.jpg" },
-      { id: "chanson6", titre: "Murder", image: "s3.jpg" },
-      { id: "chanson7", titre: "Subtraction", image: "s3.jpg" },
-      { id: "chanson8", titre: "Altered State", image: "s3.jpg" },
-      { id: "chanson9", titre: "Under Siege (Regnum Irae)", image: "s3.jpg" },
-      { id: "chanson10", titre: "Meaningless Movements", image: "s3.jpg" },
-      { id: "chanson11", titre: "Infected Voices", image: "s3.jpg" },
-      { id: "chanson12", titre: "Escape to the Void", image: "s12.jpg" },
-      { id: "chanson13", titre: "Troops of Doom", image: "s12.jpg" },
-      { id: "chanson14", titre: "Inner Self", image: "s14.jpg" },
-      { id: "chanson15", titre: "Mass Hypnosis", image: "s14.jpg" },
-      { id: "chanson16", titre: "Refuse/Resist", image: "s16.jpg" },
-      { id: "chanson17", titre: "Territory", image: "s16.jpg" },
-      { id: "chanson18", titre: "Slave New World", image: "s16.jpg" },
-      { id: "chanson19", titre: "Amen", image: "s16.jpg" },
-      { id: "chanson20", titre: "Nomad", image: "s16.jpg" },
-      { id: "chanson21", titre: "Roots", image: "s21.jpg" },
-      { id: "chanson22", titre: "War Ensemble", image: "s22.jpg" },
-      { id: "chanson23", titre: "Skeletons of Society", image: "s22.jpg" },
-      { id: "chanson24", titre: "Seasons In the Abyss", image: "s22.jpg" },
-      { id: "chanson25", titre: "Mandatory Suicide", image: "s25.jpg" },
-      { id: "chanson26", titre: "Raining Blood", image: "s26.jpg" },
-      { id: "chanson27", titre: "Mouth for War", image: "s27.jpg" }
+      { id: "chanson2", titre: "Orgasmatron", image: "s1.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson3", titre: "Arise", image: "s3.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson4", titre: "Dead Embryonic Cells", image: "s3.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson5", titre: "Desperate Cry", image: "s3.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass", intro: "Desperate_Cry_12_secondes.mp3" },
+      { id: "chanson6", titre: "Murder", image: "s3.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson7", titre: "Subtraction", image: "s3.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson8", titre: "Altered State", image: "s3.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson9", titre: "Under Siege (Regnum Irae)", image: "s3.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson10", titre: "Meaningless Movements", image: "s3.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson11", titre: "Infected Voices", image: "s3.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson12", titre: "Escape to the Void", image: "s12.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson13", titre: "Troops of Doom", image: "s12.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass", intro: "Troops_of_Doom_36_5_secondes.mp3" },
+      { id: "chanson14", titre: "Inner Self", image: "s14.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson15", titre: "Mass Hypnosis", image: "s14.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson16", titre: "Refuse/Resist", image: "s16.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson17", titre: "Territory", image: "s16.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson18", titre: "Slave New World", image: "s16.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson19", titre: "Amen", image: "s16.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson20", titre: "Nomad", image: "s16.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson21", titre: "Roots", image: "s21.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson22", titre: "War Ensemble", image: "s22.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson23", titre: "Skeletons of Society", image: "s22.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson24", titre: "Seasons In the Abyss", image: "s22.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson25", titre: "Mandatory Suicide", image: "s25.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson26", titre: "Raining Blood", image: "s26.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson27", titre: "Mouth for War", image: "s27.jpg", yt: "https://www.youtube.com/watch?v=wj33cK3MrKI", guitar: "https://www.songsterr.com/a/wsa/sepultura-desperate-cry-solo-tab-s18143t1", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" }
     ];
 
     const paroles = {
@@ -346,19 +357,32 @@
       const div = document.createElement("div");
       div.className = "card";
       div.innerHTML = `<span class="album-number">${index + 1}</span><img src="${c.image}"><p>${c.titre}</p>`;
-
       div.onclick = () => {
         const lyricsDiv = document.getElementById("lyrics");
         lyricsDiv.textContent = paroles[c.id];
-
         document.getElementById("ytLink").href = c.yt || "#";
         document.getElementById("guitarLink").href = c.guitar || "#";
         document.getElementById("bassLink").href = c.bass || "#";
 
-        lyricsDiv.scrollIntoView({ behavior: "smooth" });
+        const introLink = document.getElementById("introLink");
+
+       if (c.intro) {
+           introLink.href = c.intro;
+           introLink.style.display = "flex";
+       } else {
+           introLink.style.display = "none";
+       }
+
+         // Scroll automatique vers les paroles
+        setTimeout(() => {
+          document.querySelector(".lyrics-section").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        }, 50);
+
         backToTopBtn.style.display = "inline-block";
       };
-
       grid.appendChild(div);
     });
   </script>
