@@ -363,6 +363,100 @@ body::before {
   text-shadow:0 0 10px #00ff99;
 }
 
+
+/* Séquence personnalisée sous les pochettes */
+.playlist-sequence {
+  width: min(1100px, 100%);
+  box-sizing: border-box;
+  margin: 18px auto 28px;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 9px 12px;
+  border: 1px solid #00ff9955;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.48);
+  box-shadow: 0 0 12px #00ff9918;
+  color: #ccffe6;
+}
+.playlist-sequence label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #88ffcc;
+}
+#songSequence {
+  width: 100%;
+  max-width: 100%;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid #00ff9977;
+  outline: none;
+  background: #07110c;
+  color: #d8ffe3;
+  font: bold 14px Arial, sans-serif;
+  text-align: center;
+}
+#songSequence:focus {
+  border-color: #00ff99;
+  box-shadow: 0 0 9px #00ff9955;
+}
+.sequence-help {
+  width: 100%;
+  font-size: 11px;
+  color: #88ffcc88;
+}
+.current-song-number {
+  margin: -12px auto 20px;
+  color: #00ff99;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 0 7px #00ff99, 0 0 18px #00ff99aa;
+}
+
+/* Navigation centrée sous les paroles */
+.navigation-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin: 20px auto 0;
+}
+#backToTop, #nextSong {
+  margin-top: 0;
+  padding: 12px 20px;
+  border: 1px solid #00ff99;
+  border-radius: 30px;
+  color: #03150b;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 0 10px #00ff9955;
+}
+#backToTop {
+  background: linear-gradient(135deg, #00e68a, #00ffb3);
+}
+#nextSong {
+  background: linear-gradient(135deg, #00c98a, #52e6b5);
+}
+#backToTop:hover, #nextSong:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 0 18px #00ff99aa;
+}
+#gvLink {
+  background: linear-gradient(135deg, #9b59ff, #bd8aff);
+  box-shadow: 0 0 15px #9b59ff;
+}
+#bvLink {
+  background: linear-gradient(135deg, #00b8a9, #55e6d2);
+  box-shadow: 0 0 15px #00b8a9;
+  color: #03150b;
+}
+
 </style>
 </head>
 
@@ -377,13 +471,22 @@ body::before {
 
     </div>
   </div>
-  <div class="grid" id="grid"></div><br>
+  <div class="grid" id="grid"></div>
+  <div class="playlist-sequence">
+    <label for="songSequence">Séquence des chansons :</label>
+    <input id="songSequence" type="text" value="1, 2, 16"
+           placeholder="Ex. : 1, 2, 16, 18" aria-label="Séquence des chansons">
+    <span class="sequence-help">Sépare les numéros par des virgules</span>
+  </div>
+  <div id="currentSongNumberDisplay" class="current-song-number" aria-live="polite"></div>
   <div class="lyrics-section">
   <div class="lyrics-wrapper">
 
   <div class="media-links">
-    <a id="ytLink" target="_blank" href="#" title="YouTube">YT</a>
-    <a id="guitarLink" target="_blank" href="#" title="Tablature guitare">GT</a>
+    <a id="ytLink" target="_blank" rel="noopener" href="#" title="YouTube">YT</a>
+    <a id="gvLink" target="_blank" rel="noopener" href="#" title="Guitare vidéo">GV</a>
+    <a id="bvLink" target="_blank" rel="noopener" href="#" title="Basse vidéo">BV</a>
+    <a id="guitarLink" target="_blank" rel="noopener" href="#" title="Tablature guitare">GT</a>
     <a id="bassLink" target="_blank" href="#" title="Tablature basse">BS</a>
     <a id="introLink" target="_blank" href="#" title="Intro">IN</a>
   </div>
@@ -393,7 +496,10 @@ body::before {
   
 
 </div>
-<button id="backToTop">⬆ Retour en haut</button>
+<div class="navigation-buttons">
+    <button id="backToTop">⬆ Retour en haut</button>
+    <button id="nextSong" title="Suivre la séquence">⏭ Next</button>
+  </div>
   </div>
   <a href="index_rejet.html" style="
   position: fixed;
@@ -418,8 +524,52 @@ body::before {
     backToTopBtn.onclick = () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
+
+    const nextSongBtn = document.getElementById("nextSong");
+    const sequenceInput = document.getElementById("songSequence");
+    const sequenceStorageKey = "cactusElectriquesSongSequence";
+    try {
+      const savedSequence = localStorage.getItem(sequenceStorageKey);
+      if (savedSequence !== null) sequenceInput.value = savedSequence;
+    } catch (error) {
+      // Le champ reste utilisable si le navigateur bloque le stockage local.
+    }
+    sequenceInput.addEventListener("input", () => {
+      try {
+        localStorage.setItem(sequenceStorageKey, sequenceInput.value);
+      } catch (error) {
+        // La saisie reste active même si elle ne peut pas être enregistrée.
+      }
+    });
+    let currentSongNumber = null;
+
+    function getSequence() {
+      const numbers = sequenceInput.value
+        .split(",")
+        .map(value => Number.parseInt(value.trim(), 10))
+        .filter(number => Number.isInteger(number) && number >= 1 && number <= chansons.length);
+      // Élimine les doublons tout en conservant l'ordre saisi.
+      return [...new Set(numbers)];
+    }
+
+    nextSongBtn.onclick = () => {
+      const sequence = getSequence();
+      if (sequence.length === 0) {
+        sequenceInput.focus();
+        sequenceInput.style.borderColor = "#ff5577";
+        return;
+      }
+      sequenceInput.style.borderColor = "#00ff9977";
+
+      const currentPosition = sequence.indexOf(currentSongNumber);
+      const nextPosition = currentPosition < 0 ? 0 : (currentPosition + 1) % sequence.length;
+      const nextNumber = sequence[nextPosition];
+      const nextCard = document.querySelectorAll(".card")[nextNumber - 1];
+
+      if (nextCard) nextCard.click();
+    };
     const chansons = [
-      { id: "chanson1", titre: "Linoleum", image: "1.jpg", yt: "https://www.youtube.com/watch?v=6axOY4PBusk", guitar: "https://www.songsterr.com/?pattern=Linoleum", bass: "https://www.songsterr.com/?pattern=Linoleum+bass" },
+      { id: "chanson1", titre: "Linoleum", image: "1.jpg", yt: "https://www.youtube.com/watch?v=6axOY4PBusk&list=RD6axOY4PBusk&start_radio=1", gv: "https://www.youtube.com/watch?v=QW9DPjJCWgE", bv:"https://www.youtube.com/watch?v=e5kEq7d4wEQ&list=RDe5kEq7d4wEQ&start_radio=1", guitar: "https://www.songsterr.com/a/wsa/nofx-linoleum-tab-s2600054", bass: "https://www.songsterr.com/a/wsa/nofx-linoleum-bass-tab-s2600054" },
       { id: "chanson2", titre: "Leave It Alone", image: "2.jpg", yt: "https://www.youtube.com/watch?v=cuR12uCt61Q", guitar: "https://www.songsterr.com/a/wsa/nofx-leave-it-alone-tab-s14204/r6718084", bass: "https://www.songsterr.com/a/wsa/nofx-leave-it-alone-bass-tab-s14204" },
       { id: "chanson3", titre: "Dammit", image: "3.jpg", yt: "https://www.youtube.com/watch?v=sT0g16_LQaQ", guitar: "https://www.songsterr.com/a/wsa/blink-182-dammit-tab-s27109", bass: "https://www.songsterr.com/a/wsa/blink-182-dammit-bass-tab-s27109" },
       { id: "chanson4", titre: "Together for the Kids", image: "4.jpg", yt: "https://www.youtube.com/watch?v=k1BFHYtZlAU", guitar: "https://www.songsterr.com/a/wsa/blink-182-stay-together-for-the-kids-tab-s22186", bass: "https://www.songsterr.com/a/wsa/blink-182-stay-together-for-the-kids-bass-tab-s22186" },
@@ -441,7 +591,7 @@ body::before {
       { id: "chanson20", titre: "Fox", image: "20.jpg", yt: "https://www.youtube.com/watch?v=qIEF9E46bI0&list=RDqIEF9E46bI0&start_radio=1", guitar: "https://www.songsterr.com/a/wsa/millencolin-fox-tab-s13772t1", bass: "https://www.songsterr.com/a/wsa/millencolin-fox-bass-tab-s13772"},
       { id: "chanson21", titre: "Roots Radicals", image: "21.jpg", yt: "https://www.youtube.com/watch?v=xrjgyl5I8o4&list=RDxrjgyl5I8o4&start_radio=1" , guitar: "https://www.songsterr.com/a/wsa/rancid-roots-radicals-tab-s16962", bass: "https://www.songsterr.com/a/wsa/rancid-roots-radicals-bass-tab-s16962"},
       { id: "chanson22", titre: "This is the End", image: "22.jpg", yt: "https://www.youtube.com/watch?v=WMs7KC3LabM", guitar: "https://www.songsterr.com/a/wsa/anti-flag-this-is-the-end-for-you-my-friend-tab-s25510t0", bass: "https://www.songsterr.com/a/wsa/anti-flag-this-is-the-end-for-you-my-friend-bass-tab-s25510" },
-      { id: "chanson23", titre: "", image: "23.jpg", yt: "", guitar: "", bass: "" },
+      { id: "chanson23", titre: "The Brews", image: "23.jpg", yt: "https://www.youtube.com/watch?v=KdqEbdglqhI&list=RDKdqEbdglqhI&start_radio=1", guitar: "https://www.songsterr.com/a/wsa/nofx-the-brews-tab-s48997", bass: "https://www.songsterr.com/a/wsa/nofx-the-brews-bass-tab-s48997", gv: "https://www.youtube.com/watch?v=egFsn_91kZk&list=RDegFsn_91kZk&start_radio=1", bv: "https://www.youtube.com/watch?v=GtFiiY8OAxg&list=RDGtFiiY8OAxg&start_radio=1", intro: "The_Brews_1m58-2m05.mp3" },
       { id: "chanson24", titre: "American Jesus", image: "24.jpg", yt: "https://www.youtube.com/watch?v=SwNxl5qM1yU", guitar: "https://www.songsterr.com/a/wsa/bad-religion-american-jesus-solo-tab-s2272t2", bass: "https://www.songsterr.com/a/wsa/bad-religion-american-jesus-bass-tab-s2272" },
       { id: "chanson25", titre: "Stickin In my Eye", image: "25.jpg", yt: "https://www.youtube.com/watch?v=wLrCXD2PCMk", guitar: "https://www.songsterr.com/a/wsa/nofx-stickin-in-my-eye-tab-s14516", bass: "https://www.songsterr.com/a/wsa/nofx-stickin-in-my-eye-bass-tab-s14516"},
       { id: "chanson26", titre: "Los Angeles is Burning", image: "26.jpg", yt: "https://www.youtube.com/watch?v=BxoD9zWY9Rg", guitar: "https://www.songsterr.com/a/wsa/bad-religion-los-angeles-is-burning-tab-s2361t1", bass: "https://www.songsterr.com/a/wsa/bad-religion-los-angeles-is-burning-bass-tab-s2361" },
@@ -471,7 +621,7 @@ body::before {
       chanson20: "Fox\n\nI met a fox the other day.\nWhen I asked how much she cost, I had to pay.\nAll of a sudden I'd brought her home.\nShe's one hundred kilos dressed in silverchrome.\n\nShe's my world, she's so rad.\nShe's the best ride I've ever had.\nShe's my world, she's so bad.\nShe's the best ride I've ever had.\n\nWhen I imagine me and her.\nYou know that I get a stand-up fur.\nI give her oil, I give her gas,\nAnd get her seat beneath her ass.\nThen the turtledoves drive away.\n\nShe's secondhand, so what? She's true, she's by my side.\nFor all I care she's hot, she's a real good ride.\nWhen we go out people stop and stare with jealous minds.\nIt's OK for me as long as they let her be...\nTo prevent something like a theft I got her locked around a tree.",
       chanson21: "Roots Radicals\n\nTook the 60 bus\nOut of downtown Campbell\nBen Zanotto, he was on there, he was waitin' for me\nAll the punk rockers\nAnd the moon stompers\nAre out on the corners where\nThey're sparing for change\n\nI started thinkin'\nYou know I started drinkin'\nI don't really remember too much of that day\nSomethin' struck me funny when we ran out of money\nWhere do you go now when you're only 15?\n\nWith the music execution and the talk of revolution (whoa, oh)\nIt bleeds in me and it goes\n\nGive 'em the boot\nThe roots, the radicals\nGive 'em the boot\nYou know I'm a radical\n\nGive 'em the bootThe roots, the reggae on my stereo\n\nThe radio was playin', Desmond Dekker was singin'\nOn the 43 bus as we climb up the hill\nNothin' incoming but the reggae drummin'\nAnd we all come from unloving homes\nI say, Why even bother? I pick up the bottle\nMr. Bus Driver, please let these people on\nRude girl Carol was a mini-skirt girl\nMy blurry vision saw nothin' wrong\n\nWith the music execution and the talk of revolution (whoa, oh)\nIt bleeds in me and it goes\n\nGive 'em the boot\nThe roots, the radicals\nGive 'em the boot\nYou know I'm a radical\nGive 'em the boot\nThe roots, the reggae on my stereo\n\nAlright, say yeah\nYeah, yeah, yeah, yeah, yeah, yeah, yeah\nYeah, yeah, yeah, yeah, yeah, yeah, yeah\nYeah, yeah, yeah, yeah, yeah, yeah, yeah\nYeah, yeah, yeah, yeah, yeah, yeah, yeah\n\nTook the 60 bus\nOut of downtown Campbell\nBen Zanatto, he was on there, he was waitin' for me\nAll the punk rockers\nAnd the moon stompers\nAre out on the corners where\nThey're sparing for change\n\nThe radio was playin', Desmond Dekker was singin'\nOn the 43 bus as we climb up the hill\nRude girl Carol was a mini-skirt girl\nMy blurry vision saw nothin' wrong\n\nWith the music execution and the talk of revolution (whoa, oh)\nIt bleeds in me and when it goes\n\nGive 'em the boot\nThe roots, the radicals\nGive 'em the boot\nYou know I'm a radical\nGive 'em the boot\nThe roots, the reggae on my stereo\n\nGive 'em the boot\nThe roots, the radicals\nGive 'em the boot\nYou know I'm a radical\nGive 'em the boot\nThe roots, the reggae on my stereo",
       chanson22: "This is the End\n\nSeems every station on the TV\nIs selling something no one can be\nIf every page was torn from the magazine\nWould cash still drive the media machine?\nThe products, damage and pursuit are endless\nIdentity can leave you selfless\n\nWe will not witness this anymore\n\nThis is the end for you, my friend\nI can't forgive, I won't forget\nOn and on, we sing our songs and\nOn and on, the wars wage on and\nOn and on, we sing our songs for more\n\nFor more\n\nYour eyes are open but you can't see\nYour mouth is moving but you don't speak\nA blitzkrieg of images to break your will\nI hope you choke on every pill\n\nWe will not witness this anymore\n\nThis is the end for you, my friend\nI can't forgive, I won't forget\nOn and on, we sing our songs and\nOn and on, the wars wage on and\nOn and on, we sing our songs for more\n\nWe will not witness this anymore\n\nThis is the end for you, my friend\nI can't forgive, I won't forget\nThis is the end for you, my friend\nI can't forgive, I won't forget\nOn and on, we sing our songs and\nOn and on, the wars wage on and (forget)\nOn and on, we sing our songs and\nOn and on, the wars wage on and (forget)\nOn and on, we sing our songs and\nOn and on, the wars wage on and (forget)\nOn and on, we sing our songs for more\n\nWe sing our songs for more",
-      chanson23: "",
+      chanson23: "The Brews\n\nFriday night we'll be drinkin' ManeshevitzGoin' out to terrorize goyim\nStompin' shagitz, screwin' shicksas\nAs long as we're home by Saturday mornin'\n\n'Cause hey, we're the brews\nSportin' anti-Swastika tattoos\nOi-oi! We're the boys\nThe orthodox, Hasidic, OG Ois\n\nOrthopedic Dr. Martens good for\nWaffle making, kickin' through the shin\nReputation, gained through intimidation\nPacifism no longer tradition\n\n'Cause hey, we're the brews\nSportin' anti-Swastika tattoos\nOi-oi, we're the brews\nThe fairfax ghetto boys skinhead Hebrews\n\nWe've got the might, psycho meshuganas\nWe can't lose a fight as we are the chosen ones\n\nChutzpah driven, we battle then we feast\nWe celebrate, we'll separate our milk plates from our meat\n\nOi-oi, we're the brews\nSportin' anti-Swastika tattoos\nOi-oi, we're the boys\nOrthodox, Hasidic, OG Ois\n\nCome on, you Schmucks\nOne more time for Hershel\n\nWe're the brews\nSportin' anti-Swastika tattoos\nOi-oi, we're the boys\nOrthodox, Hasidic, OG Ois\n\nWe're the brews\nSportin' anti-Swastika tattoos\nOi-oi, we're the boys\nOrthodox, Hasidic, OG Ois",
       chanson24: "American Jesus\n\nI don't need to be a global citizen\n'Cause I'm blessed by nationality\nI'm a member of a growing populace\nWe enforce our popularity\nThere are things that seem to pull us under, and\nThere are things that drag us down\nBut there's a power and a vital presence\nThat's lurking all around\n\nWe've got the American Jesus\nSee him on the interstate\nWe've got the American Jesus\nHe helped build the president's estate\n\nI feel sorry for the Earth's population\n'Cause so few live in the USA\nAt least the foreigners can copy our morality\nThey can visit, but they cannot stay\nOnly precious few can garner the prosperity\nIt makes us walk with renewed confidence\nWe've got a place to go when we die\nAnd the architect resides right here\n\nWe've got the American Jesus (ah)\nBolstering national faith (ah, ah, ah)\nWe've got the American Jesus (ah, ah, ah)\nOverwhelming millions every day (ah, ah)\n\nHe's the farmers' barren fields (in God)\nThe force the army wields (we trust)\nThe expression on the faces of the starving millions (because he's one of us)\nThe power of the man (break down)\nThe fuel that drives the Klan (cave in)\nHe's the motive and the conscience of the murderer (we can redeem your sin)\n\nHe's the preacher on TV (strong heart)\nThe false sincerity (clear mind)\nThe form letter that's written by the big computers (and infinitely kind)\nThe nuclear bombs (you lose)\nThe kids with no moms (we win)\nAnd I'm fearful that he's inside me (he is our champion), yeah!\n\nWe've got the American Jesus\nSee him on the interstate (we've got the American Jesus)\nWe've got the American Jesus\nExercising his authority\nWe've got the American Jesus\nBolstering national faith (we've got the American Jesus)\nWe've got the American Jesus\nOverwhelming millions every day (ah ah ah), yeah!\n\nOne nation under God\nOne nation under God\nOne nation under God\nOne nation under God\nOne nation under God\nOne nation under God\nOne nation under God\nOne nation under God\nOne nation under God\nOne nation under God",
       chanson25: "Stickin In my Eye\n\nWhen I look 'round, I only see outta one eye\nAs the smoke surrounds my head, the sauna\nI hear the voices, but I can't make out their words\nSaying things, saying things that\n\nI got something sticking in my eye\nGot something sticking in my eye\nGot something sticking in my eye\n\nI feel unusual from thinking\nAbout the underground decay, God help me\nKill beneath the camera, watch the world begin to cry\nIt's not from pity, it comes from\nWhat's been sticking in my eye\n\nGot something sticking in my eye\nGot something sticking in my eye\nGot something sticking in my eye\nGot something sticking in\nGot something sticking in\nGot something sticking in my eye",
       chanson26: "Los Angeles is Burning\n\nSomewhere high in the desert, near a curtain of a blue\nSaint Ann's skirts are billowing\nBut down here in the city of limelights\nThe fans of Santa Ana are withering\n\nAnd you can't deny the living is easy\nIf you never look behind the scenery\nIt's showtime for dry climes\nAnd bedlam is dreaming of rain\n\nWhen the hills of Los Angeles are burning\nPalm trees are candles in the murder wind\nSo many lives are on the breeze\nEven the stars are ill at ease\nAnd Los Angeles is burning\n\nThis is not a test\nOf the emergency broadcast system\nWhere Malibu fires and radio towers\nConspire to dance again\n\nAnd I cannot believe the media Mecca\nThey're only trying to peddle reality\nCatch it on prime time, story at nine\nThe whole world is going insane\n\nWhen the hills of Los Angeles are burning\nPalm trees are candles in the murder wind\nSo many lives are on the breeze\nEven the stars are ill at ease\nAnd Los Angeles is burning\n\nA placard reads, The end of days\nJacaranda boughs are bending in the haze\nMore a question than a curse\nHow could hell be any worse?\nThe flames are starting\nThe camera's running\nSo take warning\n\nWhen the hills of Los Angeles are burning\nPalm trees are candles in the murder wind\nSo many lives are on the breeze\nEven the stars are ill at ease\nAnd Los Angeles is burning",
@@ -485,9 +635,13 @@ body::before {
       div.className = "card";
       div.innerHTML = `<span class="album-number">${index + 1}</span><img src="${c.image}"><p>${c.titre}</p>`;
       div.onclick = () => {
+        currentSongNumber = index + 1;
+        document.getElementById("currentSongNumberDisplay").textContent = `Chanson no ${currentSongNumber}`;
         const lyricsDiv = document.getElementById("lyrics");
         lyricsDiv.textContent = paroles[c.id];
         document.getElementById("ytLink").href = c.yt || "#";
+        document.getElementById("gvLink").href = c.gv || "#";
+        document.getElementById("bvLink").href = c.bv || "#";
         document.getElementById("guitarLink").href = c.guitar || "#";
         document.getElementById("bassLink").href = c.bass || "#";
 

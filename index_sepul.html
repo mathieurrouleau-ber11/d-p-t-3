@@ -173,9 +173,10 @@
 .lyrics-wrapper{
   display:flex;
   justify-content:center;
-  align-items:center;
-  gap:8px;
-  margin-top:30px;
+  align-items:flex-start;
+  gap:10px;
+  max-width:900px;
+  margin:30px auto;
 }
 
 .media-links{
@@ -184,6 +185,7 @@
   justify-content:center;
   align-items:center;
   gap:10px;
+  flex:0 0 42px;
 }
 
 .media-links a{
@@ -209,6 +211,9 @@
   box-shadow:0 0 15px #ff003c;
 }
 
+#gvLink{ background:linear-gradient(135deg,#9b59ff,#bd8aff); box-shadow:0 0 15px #9b59ff; }
+#bvLink{ background:linear-gradient(135deg,#00b8a9,#55e6d2); box-shadow:0 0 15px #00b8a9; color:#03150b; }
+
 #guitarLink{
   background:#00cc66;
   box-shadow:0 0 15px #00cc66;
@@ -218,6 +223,16 @@
   background:#0080ff;
   box-shadow:0 0 15px #0080ff;
 }
+
+.playlist-sequence { width:min(1000px,100%); box-sizing:border-box; margin:18px auto 28px; padding:12px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:9px 12px; border:1px solid #ff3c0077; border-radius:14px; background:rgba(0,0,0,.45); }
+.playlist-sequence label { font-size:13px; font-weight:bold; color:#ff9a70; }
+#songSequence { width:100%; flex:0 0 100%; box-sizing:border-box; padding:8px 12px; border-radius:9px; border:1px solid #ff3c0077; background:#160807; color:#fff; font:bold 14px Arial,sans-serif; text-align:center; }
+.sequence-help { width:100%; font-size:11px; opacity:.7; }
+.current-song-number { margin:-12px auto 20px; color:#ff3c00; font-size:22px; font-weight:900; letter-spacing:2px; text-shadow:0 0 7px #ff3c00,0 0 18px #ff3c00aa; }
+.navigation-buttons { display:flex; justify-content:center; align-items:center; gap:14px; margin:20px auto 0; }
+.navigation-buttons button { margin-top:0; padding:12px 20px; border:0; border-radius:30px; font-weight:bold; cursor:pointer; }
+#nextSong { background:linear-gradient(135deg,#ff0000,#ff6600); }
+@media(max-width:600px) { .lyrics-wrapper { gap:8px; } .media-links { gap:7px; } .media-links a { width:36px; height:36px; } }
 
 #introLink{
   background:#ffcc00;
@@ -266,21 +281,32 @@
     <p class="tagline">Groupe hommage</p>
   </div>
 
-  <div class="grid" id="grid"></div><br>
+  <div class="grid" id="grid"></div>
+  <div class="playlist-sequence">
+    <label for="songSequence">Séquence des chansons :</label>
+    <input id="songSequence" type="text" value="1, 2, 16" placeholder="Ex. : 1, 2, 16, 18" aria-label="Séquence des chansons">
+    <span class="sequence-help">Sépare les numéros par des virgules</span>
+  </div>
+  <div id="currentSongNumberDisplay" class="current-song-number" aria-live="polite"></div>
   <div class="lyrics-section">
   <div class="lyrics-wrapper">
   
   <div class="media-links">
     <a id="ytLink" target="_blank" href="#" title="YouTube">YT</a>
+    <a id="gvLink" target="_blank" rel="noopener" href="#" title="Guitare vidéo">GV</a>
+    <a id="bvLink" target="_blank" rel="noopener" href="#" title="Basse vidéo">BV</a>
     <a id="guitarLink" target="_blank" href="#" title="Tablature guitare">GT</a>
     <a id="bassLink" target="_blank" href="#" title="Tablature basse">BS</a>
-    <a id="introLink" target="_blank" href="#" title="Intro">IN</a>
+    <a id="introLink" target="_blank" rel="noopener" href="#" title="Intro">IN</a>
   </div>
   <div id="lyrics" class="lyrics"></div>
 </div>
 
    
-  <button id="backToTop">⬆ Retour en haut</button>
+  <div class="navigation-buttons">
+    <button id="backToTop">⬆ Retour en haut</button>
+    <button id="nextSong" title="Suivre la séquence">⏭ Next</button>
+  </div>
   
 
   <script>
@@ -289,6 +315,22 @@
     // Quand on clique → remonter en haut
     backToTopBtn.onclick = () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    const sequenceInput = document.getElementById("songSequence");
+    const nextSongBtn = document.getElementById("nextSong");
+    const sequenceStorageKey = "cactusSepulSongSequence";
+    try { const saved = localStorage.getItem(sequenceStorageKey); if (saved !== null) sequenceInput.value = saved; } catch (error) {}
+    sequenceInput.addEventListener("input", () => { try { localStorage.setItem(sequenceStorageKey, sequenceInput.value); } catch (error) {} });
+    let currentSongNumber = null;
+    function getSequence() {
+      return [...new Set(sequenceInput.value.split(",").map(value => Number.parseInt(value.trim(), 10)).filter(number => Number.isInteger(number) && number >= 1 && number <= chansons.length))];
+    }
+    nextSongBtn.onclick = () => {
+      const sequence = getSequence();
+      if (!sequence.length) { sequenceInput.focus(); return; }
+      const position = sequence.indexOf(currentSongNumber);
+      const nextNumber = sequence[position < 0 ? 0 : (position + 1) % sequence.length];
+      document.querySelectorAll(".card")[nextNumber - 1]?.click();
     };
 
     const chansons = [
@@ -358,20 +400,23 @@
       div.className = "card";
       div.innerHTML = `<span class="album-number">${index + 1}</span><img src="${c.image}"><p>${c.titre}</p>`;
       div.onclick = () => {
+        currentSongNumber = index + 1;
+        document.getElementById("currentSongNumberDisplay").textContent = `Chanson no ${currentSongNumber}`;
         const lyricsDiv = document.getElementById("lyrics");
         lyricsDiv.textContent = paroles[c.id];
         document.getElementById("ytLink").href = c.yt || "#";
+        document.getElementById("gvLink").href = c.gv || "#";
+        document.getElementById("bvLink").href = c.bv || "#";
         document.getElementById("guitarLink").href = c.guitar || "#";
         document.getElementById("bassLink").href = c.bass || "#";
 
         const introLink = document.getElementById("introLink");
-
-       if (c.intro) {
-           introLink.href = c.intro;
-           introLink.style.display = "flex";
-       } else {
-           introLink.style.display = "none";
-       }
+        if (c.intro) {
+          introLink.href = c.intro;
+          introLink.style.display = "flex";
+        } else {
+          introLink.style.display = "none";
+        }
 
          // Scroll automatique vers les paroles
         setTimeout(() => {
