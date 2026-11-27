@@ -3,8 +3,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" href="./cactus.jpg">
-  <title>Liste de chansons des Cactus Électriques</title>
+  <link rel="icon" href="./Logo punk-mini.png">
+  <title>Liste de chansons les Phalanges qui dérangent</title>
   <style>
     body {
   font-family: Arial, sans-serif;
@@ -457,24 +457,179 @@ body::before {
   color: #03150b;
 }
 
+
+/* =========================================================
+   NOUVELLE IDENTITÉ VISUELLE — LES PHALANGES QUI DÉRANGENT
+   Palette : noir, vert fluorescent, rouge et blanc cassé
+   ========================================================= */
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(126, 255, 0, .13), transparent 48%),
+    radial-gradient(circle at 90% 42%, rgba(255, 25, 25, .07), transparent 32%),
+    #050505;
+  color: #f3f0e8;
+  margin: 24px;
+}
+.header {
+  height: auto;
+  min-height: 0;
+  max-width: 1500px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  margin: 0 auto 32px;
+  overflow: hidden;
+  background: #050505;
+  border: 2px solid #8cff00;
+  border-radius: 16px;
+  box-shadow: 0 0 0 4px #111, 0 0 22px rgba(140,255,0,.42), 0 8px 28px #000;
+  backdrop-filter: none;
+}
+.header-logo-link {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+.header-logo {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+.grid { max-width: 1200px; }
+.card {
+  background: #0b0b0b;
+  border: 1px solid rgba(140,255,0,.55);
+  box-shadow: 0 3px 12px rgba(0,0,0,.55);
+}
+.card:hover {
+  border-color: #ff2929;
+  box-shadow: 0 0 18px rgba(140,255,0,.42), 0 0 10px rgba(255,30,30,.25);
+}
+.card::after {
+  background: #ff2424;
+  color: #fff;
+  box-shadow: 0 0 16px #ff2424;
+}
+.card p { color: #f1eee6; }
+.lyrics {
+  color: #f5f2eb;
+  background: linear-gradient(145deg, rgba(17,17,17,.98), rgba(4,4,4,.98));
+  border: 1px solid rgba(140,255,0,.7);
+  box-shadow: 0 0 0 3px rgba(255,35,35,.12), 0 0 22px rgba(140,255,0,.15), inset 0 0 18px rgba(140,255,0,.06);
+}
+.playlist-sequence {
+  background: #101010;
+  border: 1px solid rgba(140,255,0,.65);
+  box-shadow: 0 0 14px rgba(140,255,0,.12);
+}
+.playlist-sequence label, .sequence-help { color: #b5ff5a; }
+#songSequence {
+  background: #050505;
+  color: #fff;
+  border: 1px solid #8cff00;
+}
+.current-song-number {
+  color: #ff3434;
+  text-shadow: 0 0 7px #ff2424, 0 0 16px rgba(255,36,36,.55);
+}
+.media-links a {
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 9px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.5);
+}
+#ytLink { background: #e51f2a; box-shadow: 0 0 12px rgba(229,31,42,.35); }
+#gvLink { background: #8bce00; color: #080808; box-shadow: 0 0 12px rgba(139,206,0,.35); }
+#bvLink { background: #d6d0c5; color: #080808; box-shadow: 0 0 12px rgba(214,208,197,.25); }
+#guitarLink { background: #79b900; color: #080808; box-shadow: 0 0 12px rgba(121,185,0,.35); }
+#bassLink { background: #eee9df; color: #080808; box-shadow: 0 0 12px rgba(238,233,223,.25); }
+#introLink { background: #ff2929; color: white; box-shadow: 0 0 12px rgba(255,41,41,.4); }
+#backToTop, #nextSong {
+  border: 2px solid #a5ff00;
+  color: #080808;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  box-shadow: 0 4px 0 #426900, 0 0 15px rgba(140,255,0,.22);
+}
+#backToTop { background: linear-gradient(135deg, #b5ff24, #78c900); }
+#nextSong {
+  background: linear-gradient(135deg, #ff3939, #c90016);
+  border-color: #ff5656;
+  color: white;
+  box-shadow: 0 4px 0 #71000b, 0 0 15px rgba(255,35,35,.28);
+}
+#backToTop:hover, #nextSong:hover { transform: translateY(-3px) scale(1.04); }
+
+.page-shortcuts {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.page-shortcut {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  background: rgba(8,8,8,.96);
+  border: 2px solid;
+  box-shadow: 0 3px 0 rgba(0,0,0,.8), 0 0 14px rgba(0,0,0,.65);
+  transition: transform .2s, box-shadow .2s, background .2s;
+  backdrop-filter: blur(5px);
+}
+.page-shortcut:hover {
+  transform: translateY(-2px) scale(1.06);
+  background: #171717;
+}
+.page-shortcut-rejet {
+  border-color: #ff3030;
+  color: #ff6666;
+  box-shadow: 0 3px 0 #650b0b, 0 0 13px rgba(255,35,35,.35);
+}
+.page-shortcut-more {
+  border-color: #8cff00;
+  color: #b7ff53;
+  box-shadow: 0 3px 0 #416600, 0 0 13px rgba(140,255,0,.3);
+}
+@media (max-width: 650px) {
+  body { margin: 12px; }
+  .header { padding: 5px; margin-bottom: 24px; border-radius: 10px; }
+  .header-logo { max-height: 220px; }
+  .page-shortcuts { top: 7px; left: 7px; right: 7px; }
+  .page-shortcut { padding: 7px 9px; font-size: 11px; }
+  .page-shortcut span { display: none; }
+  .lyrics-wrapper { align-items: flex-start; gap: 7px; }
+  .media-links a { width: 36px; height: 36px; }
+}
+
 </style>
 </head>
 
 <body>
 
   <div class="header">
-    <div class="overlay">
-      <h1 class="logo">
-        <span>Les Cactus</span> Électriques
-       <a href="https://music.youtube.com/playlist?list=PL6-0Gr86klS1HT8GSraZ6PHCoPvPR855X" target="_blank" class="playlist-icon" title="Playlist YouTube Music">♪</a></h1>
-      <p class="tagline">Ça pique, ça choque, ça rock!</p>
-
-    </div>
+    <a class="header-logo-link" href="https://music.youtube.com/playlist?list=PL6-0Gr86klS1HT8GSraZ6PHCoPvPR855X" target="_blank" rel="noopener" title="Ouvrir la playlist YouTube Music">
+      <img class="header-logo" src="Logo punk.png" alt="Les Phalanges qui dérangent">
+    </a>
   </div>
   <div class="grid" id="grid"></div>
   <div class="playlist-sequence">
     <label for="songSequence">Séquence des chansons :</label>
-    <input id="songSequence" type="text" value="1, 2, 16"
+    <input id="songSequence" type="text" value="1, 2, 3, 4, 5, 13, 14, 12, 17, 9, 8, 18, 6, 7, 25, 26, 24, 22, 18, 16, 11, 10, 20, 21, 19, 17"
            placeholder="Ex. : 1, 2, 16, 18" aria-label="Séquence des chansons">
     <span class="sequence-help">Sépare les numéros par des virgules</span>
   </div>
@@ -501,22 +656,10 @@ body::before {
     <button id="nextSong" title="Suivre la séquence">⏭ Next</button>
   </div>
   </div>
-  <a href="index_rejet.html" style="
-  position: fixed;
-  top: 5px;
-  left: 8px;
-  color: #aaa;
-  font-size: 10px;
-  text-decoration: none;
-  opacity: 0.6;">Rejet</a>
-  <a href="index_sepul.html" style="
-  position: fixed;
-  top: 5px;
-  right: 8px;
-  color: #aaa;
-  font-size: 10px;
-  text-decoration: none;
-  opacity: 0.6;">...</a>
+  <nav class="page-shortcuts" aria-label="Autres pages">
+    <a class="page-shortcut page-shortcut-rejet" href="index_rejet.html" title="Ouvrir la page Rejet">🢠 <span>ANCIENNE</span></a>
+    <a class="page-shortcut page-shortcut-more" href="index_sepul.html" title="Ouvrir l'autre page">🢡<span>METAL</span></a>
+  </nav>
   <script>
     const backToTopBtn = document.getElementById("backToTop");
 
