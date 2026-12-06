@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b0a">
+  <title>Boutique — Les Phalanges qui dérangent</title>
+  <style>
+    :root {
+      --green: #b7ff38;
+      --red: #ff3945;
+      --black: #090b0a;
+      --glass: rgba(15, 19, 17, .62);
+      --border: rgba(255,255,255,.19);
+      --muted: #b8c0b8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: #f5f7f2;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--black) url("./Photo du groupe1 sans triangle.png") center / cover fixed no-repeat;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page-shell { min-height: 100vh; background: rgba(8,10,9,.76); }
+    .topline, .main-nav, main, footer { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 0 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .brand img { width: 44px; height: 52px; object-fit: contain; }
+    .brand small { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; letter-spacing: .16em; }
+    .main-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 7px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 12px 50px rgba(0,0,0,.28);
+    }
+    .main-nav a { padding: 13px 18px; border-radius: 12px; color: #e5e9e3; font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; transition: .2s; }
+    .main-nav a:hover, .main-nav a.active { color: var(--green); background: rgba(183,255,56,.12); box-shadow: inset 0 0 0 1px rgba(183,255,56,.25), 0 0 24px rgba(183,255,56,.08); }
+    .intro { padding: 76px 0 36px; }
+    .eyebrow { color: var(--green); font-size: 10px; font-weight: 900; letter-spacing: .28em; text-transform: uppercase; }
+    h1 { margin: 16px 0; font-size: clamp(44px,8vw,92px); line-height: .92; letter-spacing: -.07em; text-transform: uppercase; }
+    .intro p { max-width: 560px; color: #c3cbc3; line-height: 1.7; }
+    .product {
+      display: grid;
+      grid-template-columns: minmax(0,1.15fr) minmax(280px,.85fr);
+      gap: clamp(28px,5vw,64px);
+      align-items: center;
+      margin: 8px 0 90px;
+      padding: clamp(20px,4vw,42px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 60px rgba(0,0,0,.26);
+    }
+    .views { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .view-card { min-width: 0; margin: 0; text-align: center; }
+    .view-stage {
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      padding: 24px 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      background: rgba(5,7,6,.48);
+    }
+    .view-stage img { width: 100%; height: 100%; max-height: 355px; object-fit: contain; }
+    .bra-photo-stage img { max-height: 282px; }
+    .boxer-photo-stage { background: #f4f3ef; }
+    .back-photo-stage { background: #f4f3ef; }
+    .view-label { margin: 12px 0 0; color: var(--muted); font-size: 10px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
+    .back-print-preview { margin-top: 20px; padding: 15px 17px; border-left: 3px solid var(--red); background: rgba(255,57,69,.08); }
+    .back-print-preview span { display:block; margin-bottom:7px; color:var(--green); font-size:9px; font-weight:900; letter-spacing:.2em; text-transform:uppercase; }
+    .back-print-preview strong { color:#f5f2eb; font-size:15px; line-height:1.4; text-transform:uppercase; }
+    .product-info .tag { display: inline-flex; padding: 8px 11px; border: 1px solid rgba(183,255,56,.35); border-radius: 999px; color: var(--green); font-size: 9px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; }
+    h2 { margin: 18px 0 12px; font-size: clamp(27px,3vw,42px); line-height: 1.03; text-transform: uppercase; }
+    .product-info p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .price { margin: 22px 0; color: #f5f7f2; font-size: 14px; font-weight: 900; }
+    .cta { display: inline-flex; align-items: center; gap: 10px; padding: 15px 19px; border-radius: 12px; background: var(--green); color: #10140b; font-size: 10px; font-weight: 950; letter-spacing: .13em; text-transform: uppercase; box-shadow: 0 0 30px rgba(183,255,56,.16); transition: .2s; }
+    .cta:hover { transform: translateY(-3px); filter: brightness(1.1); }
+    .fine-print { margin-top: 14px; font-size: 11px !important; }
+    footer { display:flex; justify-content:space-between; gap:16px; padding:22px 0 26px; border-top:1px solid rgba(255,255,255,.1); color:#858e86; font-size:9px; letter-spacing:.16em; text-transform:uppercase; }
+    @media(max-width:800px) {
+      .topline { align-items:flex-start; flex-direction:column; }
+      .product { grid-template-columns:1fr; }
+      .view-stage { min-height:300px; }
+    }
+    @media(max-width:480px) {
+      .topline,.main-nav,main,footer { width:calc(100% - 28px); }
+      .main-nav { justify-content:flex-start; overflow-x:auto; flex-wrap:nowrap; }
+      .main-nav a { padding:11px 12px; white-space:nowrap; }
+      .intro { padding-top:52px; }
+      .views { gap:8px; }
+      .view-stage { min-height:260px; padding:16px 6px; }
+      footer { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topline">
+      <a class="brand" href="index.html#home">
+        <img src="./Designer.png" alt="Logo Les Phalanges qui dérangent">
+        <span>Les Phalanges<br>qui dérangent<small>Punk underground · Thrash metal</small></span>
+      </a>
+      <a class="cta" href="mailto:contact@lesphalangesquiderangent.com">Nous contacter ↗</a>
+    </header>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#news">News</a>
+      <a href="setlist.html">Set List</a>
+      <a href="index.html#media">Media</a>
+      <a class="active" href="boutique.html" aria-current="page">Boutique</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <main>
+      <section class="intro">
+        <span class="eyebrow">Marchandise du groupe</span>
+        <h1>La boutique<br>du bruit.</h1>
+        <p>Des pièces en petite série aux couleurs des Phalanges qui dérangent.</p>
+      </section>
+
+      <article class="product">
+        <div class="views" aria-label="Images du devant et de l&rsquo;arri&egrave;re du boxer">
+          <figure class="view-card">
+            <div class="view-stage boxer-photo-stage">
+              <img src="./BoxerAvant.png" alt="Boxer noir avec le logo punk au doigt d&rsquo;honneur sur le devant">
+            </div>
+            <figcaption class="view-label">Devant &middot; logo punk</figcaption>
+          </figure>
+          <figure class="view-card">
+            <div class="view-stage back-photo-stage">
+              <img src="./BoxerArriere.png" alt="Arri&egrave;re du boxer avec le texte imprim&eacute;">
+            </div>
+            <figcaption class="view-label">Arri&egrave;re &middot; phrase imprim&eacute;e</figcaption>
+          </figure>
+        </div>
+
+        <div class="product-info">
+          <span class="tag">À vendre</span>
+          <h2>Boxer<br>« Les phalanges »</h2>
+          <p>Une paire noire, avec le logo punk devant et la phrase au dos. Les vues illustrent le concept du produit.</p>
+          <div class="back-print-preview">
+            <span>Impression au dos</span>
+            <strong>J&rsquo;ai la phalanges qui me d&eacute;manche</strong>
+          </div>
+          <div class="price">Prix et tailles sur demande</div>
+          <a class="cta" href="mailto:contact@lesphalangesquiderangent.com?subject=Commande%20-%20Boxer%20Les%20Phalanges">Demander une commande ↗</a>
+          <p class="fine-print">Écris-nous pour connaître les tailles disponibles et le prix.</p>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="views" aria-label="Vues de l’ensemble soutien-gorge et culotte">
+          <figure class="view-card">
+            <div class="view-stage bra-photo-stage boxer-photo-stage">
+              <img src="./SoutienPhalanges.png" alt="Soutien-gorge noir avec une main squelettique verte sur chaque bonnet">
+            </div>
+            <figcaption class="view-label">Soutien-gorge · mains squelettiques</figcaption>
+          </figure>
+          <figure class="view-card">
+            <div class="view-stage back-photo-stage">
+              <img src="./CulotteSlogan.png" alt="Culotte noire avec slogan">
+            </div>
+            <figcaption class="view-label">Culotte noire</figcaption>
+          </figure>
+        </div>
+
+        <div class="product-info">
+          <span class="tag">À vendre</span>
+          <h2>Ensemble noir<br>« Les phalanges »</h2>
+          <p>Un ensemble noir aux couleurs des Phalanges qui dérangent, avec les mains squelettiques vertes sur le soutien-gorge.</p>
+          <div class="price">Prix et tailles sur demande</div>
+          <a class="cta" href="mailto:contact@lesphalangesquiderangent.com?subject=Commande%20-%20Ensemble%20noir%20Les%20Phalanges">Demander une commande ↗</a>
+          <p class="fine-print">Écris-nous pour connaître les tailles disponibles et le prix.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Les Phalanges qui dérangent</span>
+      <span>Punk attitude · Thrash energy</span>
+    </footer>
+  </div>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

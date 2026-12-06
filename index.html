@@ -1,816 +1,630 @@
+
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-  <meta charset="UTF-8">
-  <link rel="icon" href="./Logo punk-mini.png">
-  <title>Liste de chansons les Phalanges qui dérangent</title>
-  <style>
-    body {
-  font-family: Arial, sans-serif;
-  background: radial-gradient(circle at top, #020403, #000000 70%);
-  color: #d8ffe3;
-  text-align: center;
-  margin: 40px;
-  overflow-x: hidden;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b0a">
+<title>Les Phalanges qui dérangent</title>
+
+<style>
+:root {
+  --green: #b7ff38;
+  --red: #ff3945;
+  --black: #090b0a;
+  --glass: rgba(15, 19, 17, .48);
+  --border: rgba(255,255,255,.19);
+  --muted: #b8c0b8;
 }
 
-    .header {
-      height: 120px;
-      background: linear-gradient(135deg, #ff4e50, #1e90ff);
-      border-radius: 20px;
-      margin-bottom: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    }
+* {
+  box-sizing: border-box;
+}
 
-    #backToTop {
-      margin-top: 20px;
-      padding: 12px 20px;
-      background: linear-gradient(135deg, #1db954, #1ed760);
-      border: none;
-      border-radius: 30px;
-      color: black;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.3s;
-      display: inline-block;
-      /* caché au début */
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    #backToTop:hover {
-      transform: scale(1.1);
-    }
+body {
+  margin: 0;
+  background: var(--black) url("./Photo du groupe1 sans triangle.png") center / cover fixed no-repeat;
+  color: #f5f7f2;
+  font-family: Arial, Helvetica, sans-serif;
+}
 
-    .overlay {
-      text-align: center;
-    }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-    .header h1 {
-      font-size: 30px;
-      margin: 0;
-      font-weight: bold;
-    }
+/* HERO */
 
-   /* HEADER NEON */
-.header {
-  height: 140px;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid #00ff99;
-  border-radius: 20px;
-  margin-bottom: 40px;
+.hero {
+  min-height: 100vh;
+  position: relative;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(10px);
-  box-shadow:
-    0 0 20px #00ff99,
-    inset 0 0 20px #00ff9944;
-}
-
-   /* GRID */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 25px;
-  max-width: 1100px;
-  margin: auto;
-}
-
-    /* Glow background subtil */
-body::before {
-  content: "";
-  position: fixed;
-  width: 800px;
-  height: 800px;
-  background: radial-gradient(circle, #00ff9955, transparent 70%);
-  top: -200px;
-  left: -200px;
-  filter: blur(120px);
-  z-index: -1;
-}
-
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .logo {
-      font-size: 42px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin: 0;
-    }
-.logo span {
-  background: linear-gradient(90deg, #00ff99, #00ffaa, #66ffcc);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  position: relative;
-}
-  
- /* Glow intense */
-.logo span::after {
-  content: "Les Cactus";
-  position: absolute;
-  left: 0;
-  top: 0;
-  filter: blur(20px);
-  opacity: 0.8;
-  background: linear-gradient(90deg, #00ff99, #00ffaa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-   /* TAGLINE */
-.tagline {
-  color: #88ffcc;
-  opacity: 0.7;
-}
-
-   /* CARTES */
-.card {
-  position: relative;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px clamp(18px,5vw,76px) 45px;
   overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid #00ff9955;
-  transition: 0.3s;
+
+  background:
+    radial-gradient(ellipse at 15% 25%, rgba(183,255,56,.17), transparent 30%),
+    radial-gradient(ellipse at 85% 20%, rgba(255,57,69,.23), transparent 32%),
+    linear-gradient(115deg,rgba(8,10,9,.62),rgba(23,28,24,.48) 50%,rgba(8,9,9,.66)),
+    url("./Photo du groupe1 sans triangle.png") center / cover no-repeat;
 }
 
-   .card::before {
+.hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  opacity: 0;
-  transition: 0.3s;
-}
-
-   .card::after {
-  content: "▶";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) scale(0.7);
-  background: #00ff99;
-  color: black;
-  border-radius: 50%;
-  padding: 12px 16px;
-  font-size: 18px;
-  opacity: 0;
-  box-shadow: 0 0 15px #00ff99;
-  transition: 0.3s;
-}
-
-    .card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 20px #00ff99aa;
-}
-
- .card:hover::after {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-
-.card:hover::before {
-  opacity: 1;
-}
-  .card img {
-  width: 100%;
-  height: 140px;
-  object-fit: cover;
-  filter: brightness(0.85) contrast(1.1);
-}
-
-    .card p {
-  margin: 10px;
-  font-size: 14px;
-  color: #ccffe6;
-}
-
-
-.album-number {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: rgba(0,0,0,0.45);
-  color: rgba(255,255,255,0.75);
-  font-size: 11px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(2px);
-  border: 1px solid rgba(255,255,255,0.12);
-  box-shadow: 0 0 6px rgba(0,0,0,0.25);
-  z-index: 2;
-}
-
-
-  .lyrics {
-  margin-top: 30px;
-  padding: 25px;
-  background: rgba(0, 0, 0, 0.7);
-  border-radius: 15px;
-  max-width: 700px;
-  margin: auto;
-  border: 1px solid #00ff9955;
-  box-shadow: inset 0 0 15px #00ff9944;
-  white-space: pre-line;
-}
-#backToTop {
-  margin-top: 20px;
-  padding: 12px 20px;
-  background: #00ff99;
-  border: none;
-  border-radius: 30px;
-  color: black;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.3s;
-  display: inline-block;
-  box-shadow: 0 0 10px #00ff99;
-}
-
-#backToTop:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 20px #00ff99;
-}
-
-.youtube-tab {
-  position: absolute;
-  left: -1px;
-  top: 50%;
-  transform: translateY(-50%);
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  background: linear-gradient(180deg, #ff003c, #ff3366);
-  color: white;
-  padding: 8px 5px;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  border-radius: 0 8px 8px 0;
-  box-shadow: 0 0 12px rgba(255, 0, 60, 0.7);
-  z-index: 3;
-  opacity: 0;
-  transition: 0.3s;
-}
-
-.card:hover .youtube-tab {
-  opacity: 1;
-  left: 0;
-}
-  
-.lyrics-section{
-  display:flex;
-  justify-content:center;
-  align-items:flex-start;
-  gap:15px;
-  margin-top:30px;
-}
-.resource-links{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  min-width:140px;
-}
-.resource-links a{
-  text-decoration:none;
-  background:#ff003c;
-  color:white;
-  padding:10px;
-  border-radius:10px;
-  font-weight:bold;
-}
-.lyrics-wrapper{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:8px;
-  margin-top:30px;
-}
-
-.media-links{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:10px;
-}
-
-.media-links a{
-  width:42px;
-  height:42px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-decoration:none;
-  color:white;
-  font-size:12px;
-  font-weight:700;
-  border-radius:10px;
-  transition:all .25s ease;
-}
-
-.media-links a:hover{
-  transform:scale(1.12);
-}
-
-#ytLink{
-  background:#ff003c;
-  box-shadow:0 0 15px #ff003c;
-}
-
-#guitarLink{
-  background:#00cc66;
-  box-shadow:0 0 15px #00cc66;
-}
-
-#bassLink{
-  background:#0080ff;
-  box-shadow:0 0 15px #0080ff;
-}
-
-#introLink{
-  background:#ffcc00;
-  color:black;
-  box-shadow:0 0 15px #ffcc00;
-  display:none;
-}
-
-.lyrics{
-  margin-top:0;
-}
-
-.playlist-icon{
-  color:rgba(255,255,255,.45);
-  text-decoration:none;
-  font-size:0.7em;
-  margin-left:8px;
-  transition:.25s;
-}
-.playlist-icon:hover{
-  color:#00ff99;
-  text-shadow:0 0 10px #00ff99;
-}
-
-
-/* Séquence personnalisée sous les pochettes */
-.playlist-sequence {
-  width: min(1100px, 100%);
-  box-sizing: border-box;
-  margin: 18px auto 28px;
-  padding: 12px 16px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 9px 12px;
-  border: 1px solid #00ff9955;
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.48);
-  box-shadow: 0 0 12px #00ff9918;
-  color: #ccffe6;
-}
-.playlist-sequence label {
-  font-size: 13px;
-  font-weight: bold;
-  color: #88ffcc;
-}
-#songSequence {
-  width: 100%;
-  max-width: 100%;
-  flex: 0 0 100%;
-  box-sizing: border-box;
-  padding: 8px 12px;
-  border-radius: 9px;
-  border: 1px solid #00ff9977;
-  outline: none;
-  background: #07110c;
-  color: #d8ffe3;
-  font: bold 14px Arial, sans-serif;
-  text-align: center;
-}
-#songSequence:focus {
-  border-color: #00ff99;
-  box-shadow: 0 0 9px #00ff9955;
-}
-.sequence-help {
-  width: 100%;
-  font-size: 11px;
-  color: #88ffcc88;
-}
-.current-song-number {
-  margin: -12px auto 20px;
-  color: #00ff99;
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  text-shadow: 0 0 7px #00ff99, 0 0 18px #00ff99aa;
-}
-
-/* Navigation centrée sous les paroles */
-.navigation-buttons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  margin: 20px auto 0;
-}
-#backToTop, #nextSong {
-  margin-top: 0;
-  padding: 12px 20px;
-  border: 1px solid #00ff99;
-  border-radius: 30px;
-  color: #03150b;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.25s;
-  box-shadow: 0 0 10px #00ff9955;
-}
-#backToTop {
-  background: linear-gradient(135deg, #00e68a, #00ffb3);
-}
-#nextSong {
-  background: linear-gradient(135deg, #00c98a, #52e6b5);
-}
-#backToTop:hover, #nextSong:hover {
-  transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 0 18px #00ff99aa;
-}
-#gvLink {
-  background: linear-gradient(135deg, #9b59ff, #bd8aff);
-  box-shadow: 0 0 15px #9b59ff;
-}
-#bvLink {
-  background: linear-gradient(135deg, #00b8a9, #55e6d2);
-  box-shadow: 0 0 15px #00b8a9;
-  color: #03150b;
-}
-
-
-/* =========================================================
-   NOUVELLE IDENTITÉ VISUELLE — LES PHALANGES QUI DÉRANGENT
-   Palette : noir, vert fluorescent, rouge et blanc cassé
-   ========================================================= */
-body {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(126, 255, 0, .13), transparent 48%),
-    radial-gradient(circle at 90% 42%, rgba(255, 25, 25, .07), transparent 32%),
-    #050505;
-  color: #f3f0e8;
-  margin: 24px;
-}
-.header {
-  height: auto;
-  min-height: 0;
-  max-width: 1500px;
-  box-sizing: border-box;
-  padding: 8px 12px;
-  margin: 0 auto 32px;
-  overflow: hidden;
-  background: #050505;
-  border: 2px solid #8cff00;
-  border-radius: 16px;
-  box-shadow: 0 0 0 4px #111, 0 0 22px rgba(140,255,0,.42), 0 8px 28px #000;
-  backdrop-filter: none;
-}
-.header-logo-link {
-  display: block;
-  width: 100%;
-  line-height: 0;
-}
-.header-logo {
-  display: block;
-  width: 100%;
-  max-height: 340px;
-  object-fit: contain;
-  margin: 0 auto;
-}
-.grid { max-width: 1200px; }
-.card {
-  background: #0b0b0b;
-  border: 1px solid rgba(140,255,0,.55);
-  box-shadow: 0 3px 12px rgba(0,0,0,.55);
-}
-.card:hover {
-  border-color: #ff2929;
-  box-shadow: 0 0 18px rgba(140,255,0,.42), 0 0 10px rgba(255,30,30,.25);
-}
-.card::after {
-  background: #ff2424;
-  color: #fff;
-  box-shadow: 0 0 16px #ff2424;
-}
-.card p { color: #f1eee6; }
-.lyrics {
-  color: #f5f2eb;
-  background: linear-gradient(145deg, rgba(17,17,17,.98), rgba(4,4,4,.98));
-  border: 1px solid rgba(140,255,0,.7);
-  box-shadow: 0 0 0 3px rgba(255,35,35,.12), 0 0 22px rgba(140,255,0,.15), inset 0 0 18px rgba(140,255,0,.06);
-}
-.playlist-sequence {
-  background: #101010;
-  border: 1px solid rgba(140,255,0,.65);
-  box-shadow: 0 0 14px rgba(140,255,0,.12);
-}
-.playlist-sequence label, .sequence-help { color: #b5ff5a; }
-#songSequence {
-  background: #050505;
-  color: #fff;
-  border: 1px solid #8cff00;
-}
-.current-song-number {
-  color: #ff3434;
-  text-shadow: 0 0 7px #ff2424, 0 0 16px rgba(255,36,36,.55);
-}
-.media-links a {
-  border: 1px solid rgba(255,255,255,.35);
-  border-radius: 9px;
-  box-shadow: 0 3px 10px rgba(0,0,0,.5);
-}
-#ytLink { background: #e51f2a; box-shadow: 0 0 12px rgba(229,31,42,.35); }
-#gvLink { background: #8bce00; color: #080808; box-shadow: 0 0 12px rgba(139,206,0,.35); }
-#bvLink { background: #d6d0c5; color: #080808; box-shadow: 0 0 12px rgba(214,208,197,.25); }
-#guitarLink { background: #79b900; color: #080808; box-shadow: 0 0 12px rgba(121,185,0,.35); }
-#bassLink { background: #eee9df; color: #080808; box-shadow: 0 0 12px rgba(238,233,223,.25); }
-#introLink { background: #ff2929; color: white; box-shadow: 0 0 12px rgba(255,41,41,.4); }
-#backToTop, #nextSong {
-  border: 2px solid #a5ff00;
-  color: #080808;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: .5px;
-  box-shadow: 0 4px 0 #426900, 0 0 15px rgba(140,255,0,.22);
-}
-#backToTop { background: linear-gradient(135deg, #b5ff24, #78c900); }
-#nextSong {
-  background: linear-gradient(135deg, #ff3939, #c90016);
-  border-color: #ff5656;
-  color: white;
-  box-shadow: 0 4px 0 #71000b, 0 0 15px rgba(255,35,35,.28);
-}
-#backToTop:hover, #nextSong:hover { transform: translateY(-3px) scale(1.04); }
-
-.page-shortcuts {
-  position: fixed;
-  top: 14px;
-  left: 14px;
-  right: 14px;
-  z-index: 1000;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  z-index: 0;
   pointer-events: none;
+
+  background:
+    linear-gradient(0deg,#050605 0%,transparent 60%),
+    repeating-linear-gradient(
+      112deg,
+      transparent 0 8%,
+      rgba(255,255,255,.018) 8.1% 8.3%,
+      transparent 8.4% 17%
+    );
 }
-.page-shortcut {
-  pointer-events: auto;
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* NAVIGATION */
+
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(183,255,56,.7);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  font-size: 19px;
+  font-weight: 1000;
+  box-shadow: 0 0 25px rgba(183,255,56,.16);
+  transform: rotate(-7deg);
+}
+
+.nav {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 7px;
+
+  border: 1px solid var(--border);
+  background: var(--glass);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  border-radius: 18px;
+  box-shadow: 0 12px 50px rgba(0,0,0,.28);
+}
+
+.nav a {
+  padding: 13px 18px;
+  border-radius: 12px;
+
+  color: #e5e9e3;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .16em;
+
+  transition: .25s;
+}
+
+.nav a:hover,
+.nav a.active {
+  background: rgba(183,255,56,.12);
+  color: var(--green);
+  box-shadow:
+    inset 0 0 0 1px rgba(183,255,56,.25),
+    0 0 24px rgba(183,255,56,.08);
+}
+
+/* TITRE PRINCIPAL */
+
+.hero-content {
+  width: min(100%,1100px);
+  margin: auto 0;
+  padding: 90px 0 70px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  height: 1px;
+  width: 38px;
+  background: var(--green);
+}
+
+h1 {
+  font-size: clamp(48px,9vw,132px);
+  line-height: .86;
+  letter-spacing: -.075em;
+  text-transform: uppercase;
+  margin: 24px 0 26px;
+  font-weight: 1000;
+}
+
+h1 span {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,.75);
+}
+
+.intro {
+  max-width: 490px;
+  color: #c3cbc3;
+  line-height: 1.7;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+/* BOUTONS */
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cta {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 10px 15px;
-  border-radius: 8px;
-  color: #fff;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: .8px;
+  gap: 12px;
+
+  padding: 15px 20px;
+  border-radius: 13px;
+
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .16em;
   text-transform: uppercase;
-  background: rgba(8,8,8,.96);
-  border: 2px solid;
-  box-shadow: 0 3px 0 rgba(0,0,0,.8), 0 0 14px rgba(0,0,0,.65);
-  transition: transform .2s, box-shadow .2s, background .2s;
-  backdrop-filter: blur(5px);
-}
-.page-shortcut:hover {
-  transform: translateY(-2px) scale(1.06);
-  background: #171717;
-}
-.page-shortcut-rejet {
-  border-color: #ff3030;
-  color: #ff6666;
-  box-shadow: 0 3px 0 #650b0b, 0 0 13px rgba(255,35,35,.35);
-}
-.page-shortcut-more {
-  border-color: #8cff00;
-  color: #b7ff53;
-  box-shadow: 0 3px 0 #416600, 0 0 13px rgba(140,255,0,.3);
-}
-@media (max-width: 650px) {
-  body { margin: 12px; }
-  .header { padding: 5px; margin-bottom: 24px; border-radius: 10px; }
-  .header-logo { max-height: 220px; }
-  .page-shortcuts { top: 7px; left: 7px; right: 7px; }
-  .page-shortcut { padding: 7px 9px; font-size: 11px; }
-  .page-shortcut span { display: none; }
-  .lyrics-wrapper { align-items: flex-start; gap: 7px; }
-  .media-links a { width: 36px; height: 36px; }
+
+  transition: .25s;
 }
 
+.cta.primary {
+  background: var(--green);
+  color: #10140b;
+  box-shadow: 0 0 34px rgba(183,255,56,.18);
+}
+
+.cta.secondary {
+  background: rgba(255,255,255,.07);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+}
+
+.cta:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.12);
+}
+
+/* BAS DU HERO */
+
+.hero-foot {
+  display: flex;
+  justify-content: space-between;
+  color: #89928a;
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+/* SECTIONS */
+
+main {
+  background: rgba(8,10,9,.84);
+}
+
+.section {
+  padding: 100px clamp(20px,8vw,120px);
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: end;
+  margin-bottom: 35px;
+}
+
+.kicker {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+.section h2 {
+  font-size: clamp(34px,5vw,64px);
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+  margin: 12px 0 0;
+}
+
+.section-note {
+  max-width: 320px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* CARTES */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.glass-card {
+  min-height: 220px;
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.075),
+    rgba(255,255,255,.018)
+  );
+
+  backdrop-filter: blur(18px);
+  transition: .3s;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(183,255,56,.42);
+}
+
+.card-no {
+  color: var(--green);
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+
+.glass-card h3 {
+  font-size: 23px;
+  text-transform: uppercase;
+  margin: 55px 0 9px;
+}
+
+.glass-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.news-link {
+  display: inline-flex;
+  margin-top: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(183,255,56,.45);
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* MEDIA */
+
+.media-strip {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 15px;
+}
+
+.media-panel {
+  min-height: 260px;
+  border-radius: 20px;
+  padding: 28px;
+  border: 1px solid var(--border);
+
+  background:
+    linear-gradient(
+      130deg,
+      rgba(255,57,69,.12),
+      rgba(255,255,255,.035),
+      rgba(183,255,56,.08)
+    );
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.media-panel h3 {
+  font-size: clamp(28px,4vw,48px);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.media-panel p {
+  color: var(--muted);
+  max-width: 430px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* CONTACT */
+
+.contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.contact a {
+  color: var(--green);
+  font-size: 12px;
+  letter-spacing: .12em;
+  font-weight: 900;
+  border-bottom: 1px solid rgba(183,255,56,.5);
+  padding-bottom: 8px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 25px clamp(20px,8vw,120px);
+  display: flex;
+  justify-content: space-between;
+  color: #737d74;
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .topline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nav {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .nav a {
+    padding: 11px 12px;
+    white-space: nowrap;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head,
+  .contact {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .media-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-foot {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-  <div class="header">
-    <a class="header-logo-link" href="https://music.youtube.com/playlist?list=PL6-0Gr86klS1HT8GSraZ6PHCoPvPR855X" target="_blank" rel="noopener" title="Ouvrir la playlist YouTube Music">
-      <img class="header-logo" src="Logo punk.png" alt="Les Phalanges qui dérangent">
+<header class="hero" id="home">
+
+  <div class="topline">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">P!</span>
+      <span>Les Phalanges<br>qui dérangent</span>
     </a>
+
+    <nav class="nav">
+      <a class="active" href="index.html">HOME</a>
+      <a href="#news">NEWS</a>
+      <a href="communaute.html">COMMUNAUT&Eacute;</a>
+      <a href="setlist.html">SET LIST</a>
+      <a href="#media">MEDIA</a>
+      <a href="boutique.html">BOUTIQUE</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+
   </div>
-  <div class="grid" id="grid"></div>
-  <div class="playlist-sequence">
-    <label for="songSequence">Séquence des chansons :</label>
-    <input id="songSequence" type="text" value="1, 2, 3, 4, 5, 13, 14, 12, 17, 9, 8, 18, 6, 7, 25, 26, 24, 22, 18, 16, 11, 10, 20, 21, 19, 17"
-           placeholder="Ex. : 1, 2, 16, 18" aria-label="Séquence des chansons">
-    <span class="sequence-help">Sépare les numéros par des virgules</span>
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      Punk underground · Thrash metal
+    </div>
+
+    <h1>
+      Pas de règles.
+      <span>Pas de compromis.</span>
+    </h1>
+
+    <p class="intro">
+      Les Phalanges qui dérangent. Du punk qui cogne,
+      du metal qui tranche et une seule consigne :
+      monter le volume.
+    </p>
+
+    <div class="actions">
+      <a class="cta primary" href="setlist.html">
+        Explorer la set list ↗
+      </a>
+
+      <a class="cta secondary" href="#media">
+        Voir l’univers ↓
+      </a>
+    </div>
+
   </div>
-  <div id="currentSongNumberDisplay" class="current-song-number" aria-live="polite"></div>
-  <div class="lyrics-section">
-  <div class="lyrics-wrapper">
 
-  <div class="media-links">
-    <a id="ytLink" target="_blank" rel="noopener" href="#" title="YouTube">YT</a>
-    <a id="gvLink" target="_blank" rel="noopener" href="#" title="Guitare vidéo">GV</a>
-    <a id="bvLink" target="_blank" rel="noopener" href="#" title="Basse vidéo">BV</a>
-    <a id="guitarLink" target="_blank" rel="noopener" href="#" title="Tablature guitare">GT</a>
-    <a id="bassLink" target="_blank" href="#" title="Tablature basse">BS</a>
-    <a id="introLink" target="_blank" href="#" title="Intro">IN</a>
+  <div class="hero-foot">
+    <span>Independent sound · Est. underground</span>
+    <span>Scroll to explore</span>
   </div>
-    <div id="lyrics" class="lyrics"></div>
-</div>
 
-  
+</header>
 
-</div>
-<div class="navigation-buttons">
-    <button id="backToTop">⬆ Retour en haut</button>
-    <button id="nextSong" title="Suivre la séquence">⏭ Next</button>
-  </div>
-  </div>
-  <nav class="page-shortcuts" aria-label="Autres pages">
-    <a class="page-shortcut page-shortcut-rejet" href="index_rejet.html" title="Ouvrir la page Rejet">🢠 <span>ANCIENNE</span></a>
-    <a class="page-shortcut page-shortcut-more" href="index_sepul.html" title="Ouvrir l'autre page">🢡<span>METAL</span></a>
-  </nav>
-  <script>
-    const backToTopBtn = document.getElementById("backToTop");
+<main>
 
-    // Quand on clique → remonter en haut
-    backToTopBtn.onclick = () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
+  <section class="section" id="news">
 
-    const nextSongBtn = document.getElementById("nextSong");
-    const sequenceInput = document.getElementById("songSequence");
-    const sequenceStorageKey = "cactusElectriquesSongSequence";
-    try {
-      const savedSequence = localStorage.getItem(sequenceStorageKey);
-      if (savedSequence !== null) sequenceInput.value = savedSequence;
-    } catch (error) {
-      // Le champ reste utilisable si le navigateur bloque le stockage local.
-    }
-    sequenceInput.addEventListener("input", () => {
-      try {
-        localStorage.setItem(sequenceStorageKey, sequenceInput.value);
-      } catch (error) {
-        // La saisie reste active même si elle ne peut pas être enregistrée.
-      }
-    });
-    let currentSongNumber = null;
+    <div class="section-head">
+      <div>
+        <div class="kicker">01 / Dernières nouvelles</div>
+        <h2>News & annonces</h2>
+      </div>
 
-    function getSequence() {
-      const numbers = sequenceInput.value
-        .split(",")
-        .map(value => Number.parseInt(value.trim(), 10))
-        .filter(number => Number.isInteger(number) && number >= 1 && number <= chansons.length);
-      // Élimine les doublons tout en conservant l'ordre saisi.
-      return [...new Set(numbers)];
-    }
+      <p class="section-note">
+        Les prochaines dates, les nouvelles du groupe
+        et les annonces seront affichées ici.
+      </p>
+    </div>
 
-    nextSongBtn.onclick = () => {
-      const sequence = getSequence();
-      if (sequence.length === 0) {
-        sequenceInput.focus();
-        sequenceInput.style.borderColor = "#ff5577";
-        return;
-      }
-      sequenceInput.style.borderColor = "#00ff9977";
+    <div class="cards">
+      <article class="glass-card">
+        <div class="card-no">NEWS &mdash; 001</div>
+        <h3>Prochain spectacle</h3>
+        <p>Un spectacle est pr&eacute;vu au printemps. La date reste &agrave; d&eacute;terminer. Lieu pr&eacute;vu : chez Tremblay, Paye-Cash.</p>
+        <a class="news-link" href="news-spectacle-printemps.html">Lire l&rsquo;annonce &#8599;</a>
+      </article>
 
-      const currentPosition = sequence.indexOf(currentSongNumber);
-      const nextPosition = currentPosition < 0 ? 0 : (currentPosition + 1) % sequence.length;
-      const nextNumber = sequence[nextPosition];
-      const nextCard = document.querySelectorAll(".card")[nextNumber - 1];
+      <article class="glass-card">
+        <div class="card-no">LIVE &mdash; 002</div>
+        <h3>Spectacle du 28 novembre</h3>
+        <p>Nous avons jou&eacute; le 28 novembre dernier chez Tremblay, Paye-Cash. Merci &agrave; toutes les personnes pr&eacute;sentes.</p>
+      </article>
 
-      if (nextCard) nextCard.click();
-    };
-    const chansons = [
-      { id: "chanson1", titre: "Linoleum", image: "1.jpg", yt: "https://www.youtube.com/watch?v=6axOY4PBusk&list=RD6axOY4PBusk&start_radio=1", gv: "https://www.youtube.com/watch?v=QW9DPjJCWgE", bv:"https://www.youtube.com/watch?v=e5kEq7d4wEQ&list=RDe5kEq7d4wEQ&start_radio=1", guitar: "https://www.songsterr.com/a/wsa/nofx-linoleum-tab-s2600054", bass: "https://www.songsterr.com/a/wsa/nofx-linoleum-bass-tab-s2600054" },
-      { id: "chanson2", titre: "Leave It Alone", image: "2.jpg", yt: "https://www.youtube.com/watch?v=cuR12uCt61Q", guitar: "https://www.songsterr.com/a/wsa/nofx-leave-it-alone-tab-s14204/r6718084", bass: "https://www.songsterr.com/a/wsa/nofx-leave-it-alone-bass-tab-s14204" },
-      { id: "chanson3", titre: "Dammit", image: "3.jpg", yt: "https://www.youtube.com/watch?v=sT0g16_LQaQ", guitar: "https://www.songsterr.com/a/wsa/blink-182-dammit-tab-s27109", bass: "https://www.songsterr.com/a/wsa/blink-182-dammit-bass-tab-s27109" },
-      { id: "chanson4", titre: "Together for the Kids", image: "4.jpg", yt: "https://www.youtube.com/watch?v=k1BFHYtZlAU", guitar: "https://www.songsterr.com/a/wsa/blink-182-stay-together-for-the-kids-tab-s22186", bass: "https://www.songsterr.com/a/wsa/blink-182-stay-together-for-the-kids-bass-tab-s22186" },
-      { id: "chanson5", titre: "Josie", image: "5.jpg", yt: "https://www.youtube.com/watch?v=I6kfin-UeAQ", guitar: "https://www.songsterr.com/a/wsa/blink-182-josie-tab-s1140986", bass: "https://www.songsterr.com/a/wsa/blink-182-josie-bass-tab-s1140986"},
-      { id: "chanson6", titre: "Disconnected", image: "6.jpg", yt: "https://www.youtube.com/watch?v=BVF8cXsMPaU", guitar: "https://www.songsterr.com/a/wsa/face-to-face-disconnected-tab-s34810", bass: "https://www.songsterr.com/a/wsa/face-to-face-disconnected-bass-tab-s34810" },
-      { id: "chanson7", titre: "Justified Black Eye", image: "7.jpg", yt: "https://www.youtube.com/watch?v=H4Rnb_G0Vpg" , guitar: "https://www.songsterr.com/a/wsa/no-use-for-a-name-justified-black-eye-tab-s48848", bass: "https://www.songsterr.com/a/wsa/no-use-for-a-name-justified-black-eye-bass-tab-s48848"},
-      { id: "chanson8", titre: "Bullion", image: "8.jpg", yt: "https://www.youtube.com/watch?v=U_c-Ti1POx8", guitar: "https://www.songsterr.com/a/wsa/millencolin-bullion-tab-s12820", bass: "https://www.songsterr.com/a/wsa/millencolin-bullion-bass-tab-s12820" },
-      { id: "chanson9", titre: "Fuck Authority", image: "9.jpg", yt: "https://www.youtube.com/watch?v=j5arZGgyGSc" , guitar: "https://www.songsterr.com/a/wsa/pennywise-fuck-authority-tab-s14971", bass: "https://www.songsterr.com/a/wsa/pennywise-fuck-authority-bass-tab-s14971"},
-      { id: "chanson10", titre: "Don't Call Me White", image: "10.jpg", yt: "https://www.youtube.com/watch?v=Y7Z159JNbqg" , guitar: "https://www.songsterr.com/a/wsa/nofx-dont-call-me-white-tab-s49028t1", bass: "https://www.songsterr.com/a/wsa/nofx-dont-call-me-white-bass-tab-s49028"},
-      { id: "chanson11", titre: "Dig Up Her Bones", image: "11.jpg", yt: "https://www.youtube.com/results?search_query=Dig+Up+Her+Bones", guitar: "https://www.songsterr.com/a/wsa/misfits-dig-up-her-bones-tab-s13652", bass: "https://www.songsterr.com/a/wsa/misfits-dig-up-her-bones-bass-tab-s13652", intro: "Dig_Up_Her_Bones_6s.mp3" },
-      { id: "chanson12", titre: "Salvation", image: "12.jpg", yt: "https://www.youtube.com/watch?v=fpd7FKvz_2s", guitar: "https://www.songsterr.com/a/wsa/rancid-salvation-ver2-tab-s434096", bass: "https://www.songsterr.com/a/wsa/rancid-salvation-ver2-bass-tab-s434096" },
-      { id: "chanson13", titre: "Ruby Soho", image: "13.jpg", yt: "https://www.youtube.com/watch?v=dPjWwk6nrbE", guitar: "https://www.songsterr.com/a/wsa/rancid-ruby-soho-v3-tab-s1434978", bass: "https://www.songsterr.com/a/wsa/rancid-ruby-soho-v3-bass-tab-s1434978" },
-      { id: "chanson14", titre: "Time Bomb", image: "14.jpg", yt: "https://www.youtube.com/watch?v=e9aY7sEEKE8", guitar: "https://www.songsterr.com/a/wsa/rancid-time-bomb-tab-s16952", bass: "https://www.songsterr.com/a/wsa/rancid-time-bomb-bass-tab-s16952" },
-      { id: "chanson15", titre: "Hero", image: "15.jpg", yt: "https://www.youtube.com/watch?v=-zbbx3MluL0", guitar: "https://www.songsterr.com/a/wsa/foo-fighters-my-hero-tab-s7421t4", bass: "https://www.songsterr.com/a/wsa/foo-fighters-my-hero-bass-tab-s7421"},
-      { id: "chanson16", titre: "Machinehead", image: "16.jpg", yt: "https://www.youtube.com/watch?v=8kChXymmJvI", guitar: "https://www.songsterr.com/a/wsa/machine-head-bush-tab-s409578", bass: "https://www.songsterr.com/a/wsa/machine-head-bush-bass-tab-s409578" },
-      { id: "chanson17", titre: "Side Kick", image: "17.jpg", yt: "https://www.youtube.com/watch?v=LajsVOxWrls", guitar: "https://www.songsterr.com/a/wsa/rancid-side-kick-tab-s51526t1", bass: "https://www.songsterr.com/a/wsa/rancid-side-kick-bass-tab-s51526" },
-      { id: "chanson18", titre: "I'm Not Afraid", image: "18.jpg", yt: "https://www.youtube.com/watch?v=BLbTV6BW4tA&list=RDBLbTV6BW4tA&start_radio=1", guitar: "https://www.songsterr.com/a/wsa/face-to-face-im-not-afraid-tab-s4446920", bass: "https://www.songsterr.com/a/wsa/face-to-face-im-not-afraid-bass-tab-s4446920" },
-      { id: "chanson19", titre: "Nice Guy Finish Last", image: "19.jpg", yt: "https://www.youtube.com/watch?v=i1rg72EAazc&list=RDi1rg72EAazc&start_radio=1", guitar: "https://www.songsterr.com/a/wsa/green-day-nimrod-01-nice-guys-finish-last-tab-s4124686", bass: "https://www.songsterr.com/a/wsa/green-day-nimrod-01-nice-guys-finish-last-bass-tab-s4124686" },
-      { id: "chanson20", titre: "Fox", image: "20.jpg", yt: "https://www.youtube.com/watch?v=qIEF9E46bI0&list=RDqIEF9E46bI0&start_radio=1", guitar: "https://www.songsterr.com/a/wsa/millencolin-fox-tab-s13772t1", bass: "https://www.songsterr.com/a/wsa/millencolin-fox-bass-tab-s13772"},
-      { id: "chanson21", titre: "Roots Radicals", image: "21.jpg", yt: "https://www.youtube.com/watch?v=xrjgyl5I8o4&list=RDxrjgyl5I8o4&start_radio=1" , guitar: "https://www.songsterr.com/a/wsa/rancid-roots-radicals-tab-s16962", bass: "https://www.songsterr.com/a/wsa/rancid-roots-radicals-bass-tab-s16962"},
-      { id: "chanson22", titre: "This is the End", image: "22.jpg", yt: "https://www.youtube.com/watch?v=WMs7KC3LabM", guitar: "https://www.songsterr.com/a/wsa/anti-flag-this-is-the-end-for-you-my-friend-tab-s25510t0", bass: "https://www.songsterr.com/a/wsa/anti-flag-this-is-the-end-for-you-my-friend-bass-tab-s25510" },
-      { id: "chanson23", titre: "The Brews", image: "23.jpg", yt: "https://www.youtube.com/watch?v=KdqEbdglqhI&list=RDKdqEbdglqhI&start_radio=1", guitar: "https://www.songsterr.com/a/wsa/nofx-the-brews-tab-s48997", bass: "https://www.songsterr.com/a/wsa/nofx-the-brews-bass-tab-s48997", gv: "https://www.youtube.com/watch?v=egFsn_91kZk&list=RDegFsn_91kZk&start_radio=1", bv: "https://www.youtube.com/watch?v=GtFiiY8OAxg&list=RDGtFiiY8OAxg&start_radio=1", intro: "The_Brews_1m58-2m05.mp3" },
-      { id: "chanson24", titre: "American Jesus", image: "24.jpg", yt: "https://www.youtube.com/watch?v=SwNxl5qM1yU", guitar: "https://www.songsterr.com/a/wsa/bad-religion-american-jesus-solo-tab-s2272t2", bass: "https://www.songsterr.com/a/wsa/bad-religion-american-jesus-bass-tab-s2272" },
-      { id: "chanson25", titre: "Stickin In my Eye", image: "25.jpg", yt: "https://www.youtube.com/watch?v=wLrCXD2PCMk", guitar: "https://www.songsterr.com/a/wsa/nofx-stickin-in-my-eye-tab-s14516", bass: "https://www.songsterr.com/a/wsa/nofx-stickin-in-my-eye-bass-tab-s14516"},
-      { id: "chanson26", titre: "Los Angeles is Burning", image: "26.jpg", yt: "https://www.youtube.com/watch?v=BxoD9zWY9Rg", guitar: "https://www.songsterr.com/a/wsa/bad-religion-los-angeles-is-burning-tab-s2361t1", bass: "https://www.songsterr.com/a/wsa/bad-religion-los-angeles-is-burning-bass-tab-s2361" },
+      <article class="glass-card">
+        <div class="card-no">BACKSTAGE &mdash; 003</div>
+        <h3>Derni&egrave;re pratique de l&rsquo;ann&eacute;e</h3>
+        <p>Une derni&egrave;re pratique est pr&eacute;vue en d&eacute;cembre. &Agrave; la suite des r&eacute;actions au dernier spectacle, des chansons metal seront ajout&eacute;es &agrave; notre liste.</p>
+      </article>
+    </div>
+  </section>
 
-    ];
+  <section class="section" id="media">
 
-    const paroles = {
-      chanson1: "Linoleum\n\nPossessions never meant anything to me\nI'm not crazy\nWell that's not true, I've got a bed\nAnd a guitar, and a dog names Bob who pisses on my floor\nThat's right, I've got a floor\nSo what? So what? So what?\nI've got pockets full of Kleenex and lint and holes\nWhere everything important to me\nJust seems to fall right down my leg\nAnd onto the floor\nMy closest friend linoleum\nLinoleum\nSupports my head\nGives me something to believe\nThat's me on the beachside, combin' the sand\nMetal meter in my hand\nSportin' a pocket full of change\nThat's me in the street with a violin under my chin\nPlayin' with a grin\nSingin' gibberish\nThat's me on the back of the bus\nThat's me in the cell\nThat's me inside your head\nThat's me inside your head\nThat's me inside your head",
-      chanson2: "Leave It Alone\n\nBreathe ever so soft\nWe wouldn't wanna break the eggs as we walk\nNever alone, cautious, afraid\nI hear the voice of reason on the P.A.\n\nLeave it alone, follow the grain\nWe couldn't stop the irresistible force\nLeave it the same, change with the leaves\nBringing in the sheaves, bringing in the old\nLeave it alone\n\nDa na na na na na na na naa\nDa na na na na na na na naa\nDa na na na na na na na naa\nDa na na na na na na na naa\n\nBreathe, ever so slight\nWe couldn't take away your God given right\nLeave it alone, heal and stay\nRoll over and shake and beg for the bone\nLeave it alone\n\nDa na na na na na na na naa\nDa na na na na na na na naa\nDa na na na na na na na naa\nDa na na na na na na na naa",
-      chanson3: "Dammit\n\nIt's alright to tell me \nWhat you think about me \nI won't try to argue \nOr hold it against you \nI know that you're leaving \nYou must have your reasons \nThe season is calling \nYour pictures are falling down\n \nThe steps that I retrace \nThe sad look on your face \nThe timing and structure \nDid you hear he fucked her? \nA day late, a buck short \nI'm writing the report \nOn losing and failing \nWhen I move, I'm flailing now \n\nAnd it's happened once again \nI'll turn to a friend \nSomeone that understands \nAnd sees through the master plan \nBut everybody's gone \nAnd I've been here for too long \nTo face this on my own\n \nWell, I guess this is growing up\n \nWell, I guess this is growing up\n \nAnd maybe I'll see you \nAt a movie sneak preview \nYou'll show up and walk by \nOn the arm of that guy \nAnd I'll smile and you'll wave \nWe'll pretend it's okay \nThis charade, it won't last \nWhen he's gone, I won't come back \n\nAnd it'll happen once again \nYou'll turn to a friend \nSomeone that understands \nAnd sees through the master plan \nBut everybody's gone \nAnd you've been here for too long \nTo face this on your own \n\nWell, I guess this is growing up (x6)",
-      chanson4: "Together for the Kids\n\nIt's hard to wake up\nWhen the shades have been pulled shut\nThis house is haunted\nIt's so pathetic, it makes no sense at all\n\nI'm ripe with things to say\nThe words rot and fall away\nWhat stupid poem, could fix this home? \nI'd read it every day\n\nSo here's your holiday\nHope you enjoy it this time\nYou gave it all away\nIt was mine\nSo when you're dead and gone\nWill you remember this night? \n20 years now lost\nIt's not right\n\nTheir anger hurts my ears\nBeen running strong for seven years\nRather than fix the problems\nThey never solve them, it makes no sense at all\n\nI see them everyday\nWe get along, so why can't they? \nIf this is what he wants, and it's what she wants\nThen why is there so much pain? \n\nSo here's your holiday\nHope you enjoy it this time\nYou gave it all away\nIt was mine\nSo when you're dead and gone\nWill you remember this night? \n20 years now lost\nIt's not right\n\nSo here's your holiday\nHope you enjoy it this time\nYou gave it all away\nIt was mine\nSo when you're dead and gone\nWill you remember this night? \n20 years now lost\n\nIt's not right (x4)",
-      chanson5: "Josie\n\nYeah, my girlfriend \nTakes me home when I'm too drunk to drive \nAnd she doesn't get all jealous \nWhen I hang out with the guys \nShe laughs at my dumb jokes when no one does \nShe brings me Mexican food from Sombrero's just because \nYeah, just because \n\nAnd my girlfriend \nLikes UL and DHC \nAnd she's so smart and independent \nI don't think she needs me \nQuite half as much as I know I need her \nI wonder why there's not another \nGuy, that she'd prefer \n\nAnd when I feel like giving up \nLike my world is falling down \nI show up at 3:00 a.m. \nShe's still up watching Vacation \nAnd I see her pretty face \nIt takes me away to a better place and \n\nI know that everything \nKnow that everything \nKnow that everything \nEverything's gonna be fine \nI know that everything \nKnow that everything \nKnow that everything \nEverything's gonna be fine \n\nYeah, my girlfriend \nTakes collect calls from the road \nAnd it doesn't seem to matter \nThat I'm lacking in the bulge \nShe laughs at my dumb jokes when no one does \nShe brings me Mexican food from Sombrero's just because \n\nAnd when I feel like giving up \nLike my world is falling down \nI show up at 3:00 a.m. \nShe's still up watching Vacation \nAnd I see her pretty face \nIt takes me away to a better place and \n\nI know that everything \nKnow that everything \nKnow that everything \nEverything's gonna be fine \nI know that everything \nKnow that everything \nKnow that everything \nEverything's gonna be fine \n\nI know that everything \nKnow that everything \nKnow that everything \nEverything's gonna be fine (x4)",
-      chanson6: "Disconnected\n\nYou don't know a thing about me\nIs there something that you should know?\nI can tell you what you want to hear\nLet your inhibitions just go, go\n\nNo, you don't know what you will give up\nNo, you don't know what you will give up\nYou don't know what you want\nIt may take you years to find out\nYou don't know what you need\nSomething that may never come to you\n\nTrust is something that comes easy\nWhen you've never been a victim\nLies and promises and words are said\nIt's your decision to accept them, accept them\n\nNo, you don't know what you will give up\nNo, you don't know what you will give up\nYou don't know what you want\nIt may take you years to find out\nYou don't know what you need\nSomething that may never come to you, to you\n\nNo, you don't know what you will give up\nNo, you don't know what you will give up\nYou don't know what you want\nIt may take you years to find out\nYou don't know what you need\nSomething that may never come to you\nSomething that may never come to you\n\nSomething that may never come\nMay never come, may never come, may never come\nMay never come, never come, never come to you",
-      chanson7: "Justified Black Eye\n\nShe was confused and abused in this life\nEmotional and violent moments\nSeemed to take the longest time\nEvery single knockout drag-out fight they ever had\nApologies and dignity denied\n\nHe starts to laugh\nHe starts to lie\nWith suddenly psychotic eyes\nEvery night she cried herself to sleep\nShe didn't recognize\nHer own face in the mirror\nBlack and blue\nSo afraid, intimidation, like a child she hides away\nHe would always try to justify what wasn't true\n\nJustified black eye\n\nTaken for granted\nShe sleeps by the phone\nWaiting for a call from him\nBut it seems he's never coming home\n14 beers later he is there without an answer\nOnce again she questions his lies\nHe goes to bed with no reply\nTomorrow morning different story and he'll be a different guy\nHe'll justify her black eye with another lie\n\nShe packs her bags in great temptation\nHe's on his knees\nAgain he cries\nA hug and a kiss and I don't know why\nAs a tear drops from her swollen eye\nApologies until tonight and another justified black eye\n\nJustified black eye",
-      chanson8: "Bullion\n\n21, feeling down\nI tell you nothing with a thousand words and I\nWeaker get with every step\nI waste my time on compact discs and stale fish\n\nI can't remember the last time I did something\nThat made me feel alright for longer than a few hours\nIf I only had the strength to make some muffins\nThen I swear that I would share them with you now\n\nAm I odd or am I not?\nThat's the question I spend time analysing\nI'm so soft but still I'm not\nLiving up to what people want me to be\n\n'Cause I'm busy with me, myself and I can't\nBe understood by someone I don't know too well\nSo I'm shutting out the whole world just to play Nintendo\nI've got these new games, but I'm afraid you can't join me\n\nThese last few years I've been struggling\nAnd I'm tired of keeping a low profile\nSo now it's time to show that I'm alive\n\nI'm gonna change my life\nChange my plans, change my Vans\nEven start to dance now\nChange my thoughts, change my socks\nChange my moves\nEven change my Pro Fighter Q for you\n\nNo, it's not for you\nAnd change mine just for me\nChange mine just for me\nBullion",
-      chanson9: "Fuck Authority\n\nSomeday you gotta find another way\nYou better right your mind and live by what you say\nToday is just another day\nUnless you set your sights and try to find a way\n\nI say fuck authority\nSilent majority\nRaised by the system\nNow it's time to rise against them\nWe're sick of your treason\nSick of your lies\nFuck no, we won't listen\nWe're gonna open your eyes\n\nFrustration, domination\nFeel the rage of a new generation\nWe're living, we're dying\nAnd we're never ever gonna stop, stop trying\nStop trying, stop trying, stop trying\n\nYou know the time is right to take control\nWe got to take offense against the status quo\nNo way, not gonna stand for it today\nFight for your rights, it's time we had our say\n\nI say fuck authority\nSilent majority\nRaised by the system\nNow it's time to rise against them\nWe're sick of your treason\nSick of your lies\nFuck no, we won't listen\nWe're gonna open your eyes\n\nFrustration, domination\nFeel the rage of a new generation\nWe're living, we're dying\nWe're sick and tired of relentless lying\nDestroy, enjoy, your fuckin' world is our new toy\nDominate, eliminate\nYou're gonna feel the wrath, wrath of hate\n\nFuck authority\nSilent majority\nRaised by the system\nNow it's time to rise against them\nWe're sick of your treason\nSick of your lies\nFuck no, we won't listen\nWe're gonna open your eyes\n\nFrustration, domination\nFeel the rage of a new generation\nWe're living, we're dying\nAnd we're never ever gonna stop, stop trying\nStop trying, stop trying, stop trying",
-      chanson10: "Don't Call Me White\n\nDon't call me white, don't call me white\nDon't call me white, don't call me white\nThe connotations wearing my nerves thin\nCould it be semantics generating the mess we're in? \n\nI understand that language breeds stereotype\nBut what's the explanation for the malice, for the spite? \nDon't call me white, don't call me white\nDon't call me white, don't call me white\nI wasn't brought here, I was born\nCircumcised, categorized, allegiance sworn\nDoes this mean I have to take such shit\nFor being fair skinned? No! \n\nI ain't a part of no conspiracy, I'm just you're average joe\nDon't call me white, don't call me white\nDon't call me white, don't call me white\nRepresents everything I hate\nThe soap shoved in the mouth to cleanse the mind\nThe vast majority of sheep\n\nA buttoned collar, starched and bleached\nConstricting veins, the blood flow to the brain slows\nThey're so fuckin ordinary white\nDon't call me white, don't call me white\nDon't call me white, don't call me white\nOh, we're better off this way? \nOh, say what you're gonna say\n\nSo go ahead and label me an asshole\n'cause I can\nAccept responsibility for what I've done\nBut not for who I am\nDon't call me white, don't call me white\nDon't call me white, don't call me white",
-      chanson11: "Dig Up Her Bones\n\nAnything is what she is\nAnywhere is where she's from\nAnything is what she'll be\nAnything as long as it's mine\nAnd the door it opened a way back in\nOr is it way back out? \n\nAny place is where she'll be\nAny place she'll see you from\nLies and secrets become your world\nAnytime, anywhere, she takes me away\nAnd death climbs up the steps one by one\nTo give you the rose that's been burned by her son\n\nPoint me to the sky above\nI can't get there on my own\nWalk me to the graveyard\nDig up her bones\n\nI have seen the demon's face\nI have heard of her death place\nI fall down on my knees\nAnd praised the ground\nHorrible things that took her away\nAnd death climbs up the steps one by one\nTo give you the rose that's been burned by her son\n\nPoint me to the sky above\nI can't get there on my own\nWalk me to the graveyard\nDig up her bones\nPoint me to the sky above\nI can't get there on my own\nWalk me to the graveyard\nDig up her bones\nBones",
-      chanson12: "Salvation\n\nCome on baby, won't you show me what you got there\nI want your salvation, whoa\nCome on baby, won't you show me what you got there\nI want your salvation, whoa\n\nThere's a neighborhood called blackhawk\nWhere all the rich people hide\nI was down on my luck working for the salvation army\nThe shelter is where I reside\nEveryday we drive into blackhawk\nAnd we pick up the offerings\nMicrowave, refrigerator for the suffering\n\nCome on baby, won't you show me what you got there\nI want your salvation, whoa\nCome on baby, won't you show me what you got there\nI want your salvation, whoa\n\nI can't believe these people live like kings\nHidden estates and diamond rings\nI'm a rat out on a mission\nI'm in your front yard under suspicion\n\nCome on baby, won't you show me what you got there\nI want your salvation, whoa\nCome on baby, won't you show me what you got there\nI want your salvation, whoa\n\nCome on baby, won't you show me what you got there\nI want your salvation, whoa\nCome on baby, won't you show me what you got there\nI want your salvation, whoa\n\nI can't believe these people live like kings\nHidden estates and diamond rings\nI'm a rat out on a mission\nI'm in your front yard under suspicion\n\nCome on baby, won't you show me what you got there\nI want your salvation, whoa\nCome on baby, won't you show me what you got there\nI want your salvation, whoa\n\nCome on baby, won't you show me what you got there\nI want your salvation, whoa\nCome on baby, won't you show me what you got there\nI want your salvation, whoa\n\nCome on baby, won't you show me what you got there\nI want your salvation, whoa\nCome on baby, won't you show me what you got there\nI want your salvation, whoa\n\n",
-      chanson13: "Ruby Soho\n\nEchoes of reggae comin' through my bedroom wall \nhavin' a party up next door but i'm sittin here all alone \ntwo lovers in the bedroom and the other starts to shout \nall i got is this blank stare and that don't carry no clout at all \n\n[Chorus] \nDestination unknown \nRuby ruby ruby ruby soho \n[x2] \n\nHe's singin and she's there to lend a hand \nhe's seen his name on the marquee but she will never understand \nonce again he's leavin' and she's there with a tear in her eye \nembraces with a warm gesture it's time, time to say goodbye \n\n[Chorus] \nRuby's heart ain't beatin cause she knows the feelin' is gone \nshe's not the only one who knew there's somethin' wrong \nher lover's in the distance as she wipes a tear from her eye \nruby's fading out, she disappears, it's time, time to say goodbye \n \n[Chorus] \nRuby ruby ruby ruby soho \nRuby ruby ruby ruby soho \nRuby ruby ruby ruby soho \nRuby ruby ruby ruby soho \n\nDestination unknown (Ruby ruby ruby ruby soho) \nRuby ruby ruby ruby soho \n[x2]",
-      chanson14: "Time Bomb\n\nIf you want to make the move then you better come in\nIt's just the ability to reason that wears so thin\nLiving and dying and the stories that are true\nSecrets to a good life is knowing when you're through\n\nBlack coat, white shoes, black hat, Cadillac, yeah\nThe boy's a time bomb\nBlack coat, white shoes, black hat, Cadillac, yeah\nThe boy's a time bomb\n\nHe's back in the hole where they got him living\nLike a rat but he's smarter than that nine lives\nLike a cat take him to the youth authority home\nFirst thing you learn is that you got to make it in this world alone\n\nBlack coat, white shoes, black hat, Cadillac, yeah\nThe boy's a time bomb\nBlack coat, white shoes, black hat, Cadillac, yeah\nThe boy's a time bomb\n\nNow he's gotten out he's gotten free he's gotta go, gotta car\nHe's twenty one years old he's runnin' from the bar\nHis pager's beepin' he's got in deep in\nWhatever he can move on in you know that kid's a creepin'\n\nBlack coat, white shoes, black hat, Cadillac, yeah\nThe boy's a time bomb\nBlack coat, white shoes, black hat, Cadillac\nThe boy's a time bomb\n\nYeah, the boy's a time bomb\n\nIn tears come from the razor that's been tattooed below\nHis eye his mother cries she knows that he is strong enough to die\nHe's rollin' in the Cadillac it's midnight sunroof is down\nThree shots rung out the hero's dead the new king is crowned\n\nBlack coat, white shoes, black hat, Cadillac, yeah\nThe boy's a time bomb\nBlack coat, white shoes, black hat, Cadillac, yeah\nThe boy's a time bomb\nBlack coat, white shoes, black hat, Cadillac, yeah\nThe boy's a time bomb\nBlack coat, white shoes, black hat, Cadillac, yeah\nThe boy's a time bomb, oh, time bomb",
-      chanson15: "Hero\n\nToo alarming now to talk about \nTake your pictures down and shake it out \nTruth or consequence, say it aloud \nUse that evidence, race it around \n \nThere goes my hero \nWatch him as he goes \nThere goes my hero \nHe's ordinary\n\nDon't the best of them bleed it out? \nWhile the rest of them peter out \nTruth or consequence, say it aloud \nUse that evidence, race it around \n\nThere goes my hero \nWatch him as he goes \nThere goes my hero \nHe's ordinary \n\nKudos, my hero, leavin' all the best \nYou know my hero, the one that's on \n\nThere goes my hero \nWatch him as he goes \nThere goes my hero \nHe's ordinary \n\nThere goes my hero \nWatch him as he goes \nThere goes my hero \nHe's ordinary",
-      chanson16: "Machinehead\n\nBreathe in, breathe out\nBreathe in, breathe out\nBreathe in\nBreathe in, breathe out\nBreathe in, breathe out\nBreathe in\n\nTied to a wheel, my fingers got to feel\nBleeding through a tourniquet smile\nI spin on a whim, I slide to the right\nI felt you like electric light\nFor our love, for our fear\nFor our rise against the years and years and years\n\nGot a machinehead, it's better than the rest\nGreen to red, machinehead\nGot a machinehead, it's better than the rest\nGreen to red\n\nAnd I walk from my machine\nI walk from my machine\n\nBreathe in, breathe out\nBreathe in, breathe out\nBreathe in\n\nDeaf, dumb, dirty\nStarted to deserve this\nLeaning on my conscience wall\nBlood is like wine\nUnconscious all the time\nIf I had it all again I'd change it all\n\nGot a machinehead, it's better than the rest\nGreen to red, machinehead\nGot a machinehead, it's better than the rest\nGreen to red, yeah\n\nI walk from my machine\nI walk from my machine\nI've seen the best minds of my generation\nIt's a foul ball\n\nBreathe in, breathe out\nBreathe in, breathe out\nBreathe in, \nbreathe in, breathe in\n\nGot a machinehead, it's better than the rest\nGreen to red, machinehead\nGot a machinehead, it's better than the rest\nGreen to red\n\nBetter than the rest\nBetter than the rest\nMachinehead\n\nAnd I walk from my machine\nAnd I walk from my machine\n",
-      chanson17: "Side Kick\n\nI had a dream I was a vigilante's side kick\nMy name is Tim, I'm a lesser-known character\nI had a dream I was a vigilante's side kick\nFighting crime in the streets together\n\nDown in Oakland, off of West Grand\nSt. Joseph relief, poor program\nA good place where good people get food, yeah\nHelp your fellow man, a good thing to do, yeah\nGovernment agency said\nBe afraid of me\nI'll shut your doors down and it won't phase me\nWolverine came through, left the agent for dead\nOpened up the doors back up, everyone was fed\n\nI had a dream I was a vigilante's side kick\nMy name is Tim, I'm a lesser-known character\nI had a dream I was a vigilante's side kick\nFighting crime in the streets together\n\nDo not bill them, abandoned buildings\nIt's nice to sleep when you got a ceiling\nNeighborhood watch said, we gotta put a stop, yeah\nCan't have people livin' for free, call the cops, yeah\nHere comes the SWAT team\nAnd an M-16\nThey'll shoot the walls in, destroy the buildings\nWolverine was sad and it made him mad\n\nEvery single cop got a bullet in the head\nI had a dream I was a vigilante's side kick\nMy name is Tim, I'm a lesser-known character\nI had a dream I was a vigilante's side kick\nFighting crime in the streets together",
-      chanson18: "I'm Not Afraid\n\nI didn't want a second chance\nNow that's exactly where I am\nBack where I didn't want to be\nBack where I knew you'd find me out\n\nI've never been afraid of you\nI never will admit the truth\nI know there's something I can do\n\nI'm not afraid to face myself\nBut is it me or something else?\nMakes me exactly what I am\nThat's something I will always doubt\n\nI've never been afraid of you\nI never will admit the truth\nI know there's something I can do\n\nI've never been afraid of you\nI never will admit the truth\nI know there's something I can do\n\n",
-      chanson19: "Nice Guy Finish Last\n\n Nice guys finish last, you're runnin' out of gas\nYour sympathy will get you left behind\nSometimes you're at your best, when you feel the worst\nDo you feel washed up like piss going down the drain?\n\nPressure cooker pick my brain and tell me I'm insane\nI'm so f*ckin' happy I could cry\nEvery joke can have its truth but now the joke's on you\nI never knew you were such a funny guy\n\nOh, nice guys finish last, \nwhen you are the outcast\nDon't pat yourself on the back, \nyou might break your spine\n\nLivin' on command, you're shakin' lots of hands\nYou're kissin' up and bleeding all your trust\nTakin' what you need, bite the hand that feeds\nYou lose your memory and you got no shame\n\nPressure cooker pick my brain and tell me I'm insane\nI'm so f*ckin' happy I could cry\nEvery joke can have its truth but now the joke's on you\nI never knew you were such a funny guy\n\nOh, nice guys finish last, \nwhen you are the outcast\nDon't pat yourself on the back, \nyou might break your spine\n\nOh, nice guys finish last, \nwhen you are the outcast\nDon't pat yourself on the back, \nyou might break your spine\n\nOh, nice guys finish last, \nwhen you are the outcast\nDon't pat yourself on the back, \nyou might break your spine\n\nOh, nice guys finish last, \nwhen you are the outcast\nDon't pat yourself on the back, \nyou might break your spine\n",
-      chanson20: "Fox\n\nI met a fox the other day.\nWhen I asked how much she cost, I had to pay.\nAll of a sudden I'd brought her home.\nShe's one hundred kilos dressed in silverchrome.\n\nShe's my world, she's so rad.\nShe's the best ride I've ever had.\nShe's my world, she's so bad.\nShe's the best ride I've ever had.\n\nWhen I imagine me and her.\nYou know that I get a stand-up fur.\nI give her oil, I give her gas,\nAnd get her seat beneath her ass.\nThen the turtledoves drive away.\n\nShe's secondhand, so what? She's true, she's by my side.\nFor all I care she's hot, she's a real good ride.\nWhen we go out people stop and stare with jealous minds.\nIt's OK for me as long as they let her be...\nTo prevent something like a theft I got her locked around a tree.",
-      chanson21: "Roots Radicals\n\nTook the 60 bus\nOut of downtown Campbell\nBen Zanotto, he was on there, he was waitin' for me\nAll the punk rockers\nAnd the moon stompers\nAre out on the corners where\nThey're sparing for change\n\nI started thinkin'\nYou know I started drinkin'\nI don't really remember too much of that day\nSomethin' struck me funny when we ran out of money\nWhere do you go now when you're only 15?\n\nWith the music execution and the talk of revolution (whoa, oh)\nIt bleeds in me and it goes\n\nGive 'em the boot\nThe roots, the radicals\nGive 'em the boot\nYou know I'm a radical\n\nGive 'em the bootThe roots, the reggae on my stereo\n\nThe radio was playin', Desmond Dekker was singin'\nOn the 43 bus as we climb up the hill\nNothin' incoming but the reggae drummin'\nAnd we all come from unloving homes\nI say, Why even bother? I pick up the bottle\nMr. Bus Driver, please let these people on\nRude girl Carol was a mini-skirt girl\nMy blurry vision saw nothin' wrong\n\nWith the music execution and the talk of revolution (whoa, oh)\nIt bleeds in me and it goes\n\nGive 'em the boot\nThe roots, the radicals\nGive 'em the boot\nYou know I'm a radical\nGive 'em the boot\nThe roots, the reggae on my stereo\n\nAlright, say yeah\nYeah, yeah, yeah, yeah, yeah, yeah, yeah\nYeah, yeah, yeah, yeah, yeah, yeah, yeah\nYeah, yeah, yeah, yeah, yeah, yeah, yeah\nYeah, yeah, yeah, yeah, yeah, yeah, yeah\n\nTook the 60 bus\nOut of downtown Campbell\nBen Zanatto, he was on there, he was waitin' for me\nAll the punk rockers\nAnd the moon stompers\nAre out on the corners where\nThey're sparing for change\n\nThe radio was playin', Desmond Dekker was singin'\nOn the 43 bus as we climb up the hill\nRude girl Carol was a mini-skirt girl\nMy blurry vision saw nothin' wrong\n\nWith the music execution and the talk of revolution (whoa, oh)\nIt bleeds in me and when it goes\n\nGive 'em the boot\nThe roots, the radicals\nGive 'em the boot\nYou know I'm a radical\nGive 'em the boot\nThe roots, the reggae on my stereo\n\nGive 'em the boot\nThe roots, the radicals\nGive 'em the boot\nYou know I'm a radical\nGive 'em the boot\nThe roots, the reggae on my stereo",
-      chanson22: "This is the End\n\nSeems every station on the TV\nIs selling something no one can be\nIf every page was torn from the magazine\nWould cash still drive the media machine?\nThe products, damage and pursuit are endless\nIdentity can leave you selfless\n\nWe will not witness this anymore\n\nThis is the end for you, my friend\nI can't forgive, I won't forget\nOn and on, we sing our songs and\nOn and on, the wars wage on and\nOn and on, we sing our songs for more\n\nFor more\n\nYour eyes are open but you can't see\nYour mouth is moving but you don't speak\nA blitzkrieg of images to break your will\nI hope you choke on every pill\n\nWe will not witness this anymore\n\nThis is the end for you, my friend\nI can't forgive, I won't forget\nOn and on, we sing our songs and\nOn and on, the wars wage on and\nOn and on, we sing our songs for more\n\nWe will not witness this anymore\n\nThis is the end for you, my friend\nI can't forgive, I won't forget\nThis is the end for you, my friend\nI can't forgive, I won't forget\nOn and on, we sing our songs and\nOn and on, the wars wage on and (forget)\nOn and on, we sing our songs and\nOn and on, the wars wage on and (forget)\nOn and on, we sing our songs and\nOn and on, the wars wage on and (forget)\nOn and on, we sing our songs for more\n\nWe sing our songs for more",
-      chanson23: "The Brews\n\nFriday night we'll be drinkin' Maneshevitz\nGoin' out to terrorize goyim\nStompin' shagitz, screwin' shicksas\nAs long as we're home by Saturday mornin'\n\n'Cause hey, we're the brews\nSportin' anti-Swastika tattoos\nOi-oi! We're the boys\nThe orthodox, Hasidic, OG Ois\n\nOrthopedic Dr. Martens good for\nWaffle making, kickin' through the shin\nReputation, gained through intimidation\nPacifism no longer tradition\n\n'Cause hey, we're the brews\nSportin' anti-Swastika tattoos\nOi-oi, we're the brews\nThe fairfax ghetto boys skinhead Hebrews\n\nWe've got the might, psycho meshuganas\nWe can't lose a fight as we are the chosen ones\n\nChutzpah driven, we battle then we feast\nWe celebrate, we'll separate our milk plates from our meat\n\nOi-oi, we're the brews\nSportin' anti-Swastika tattoos\nOi-oi, we're the boys\nOrthodox, Hasidic, OG Ois\n\nCome on, you Schmucks\nOne more time for Hershel\n\nWe're the brews\nSportin' anti-Swastika tattoos\nOi-oi, we're the boys\nOrthodox, Hasidic, OG Ois\n\nWe're the brews\nSportin' anti-Swastika tattoos\nOi-oi, we're the boys\nOrthodox, Hasidic, OG Ois",
-      chanson24: "American Jesus\n\nI don't need to be a global citizen\n'Cause I'm blessed by nationality\nI'm a member of a growing populace\nWe enforce our popularity\nThere are things that seem to pull us under, and\nThere are things that drag us down\nBut there's a power and a vital presence\nThat's lurking all around\n\nWe've got the American Jesus\nSee him on the interstate\nWe've got the American Jesus\nHe helped build the president's estate\n\nI feel sorry for the Earth's population\n'Cause so few live in the USA\nAt least the foreigners can copy our morality\nThey can visit, but they cannot stay\nOnly precious few can garner the prosperity\nIt makes us walk with renewed confidence\nWe've got a place to go when we die\nAnd the architect resides right here\n\nWe've got the American Jesus (ah)\nBolstering national faith (ah, ah, ah)\nWe've got the American Jesus (ah, ah, ah)\nOverwhelming millions every day (ah, ah)\n\nHe's the farmers' barren fields (in God)\nThe force the army wields (we trust)\nThe expression on the faces of the starving millions (because he's one of us)\nThe power of the man (break down)\nThe fuel that drives the Klan (cave in)\nHe's the motive and the conscience of the murderer (we can redeem your sin)\n\nHe's the preacher on TV (strong heart)\nThe false sincerity (clear mind)\nThe form letter that's written by the big computers (and infinitely kind)\nThe nuclear bombs (you lose)\nThe kids with no moms (we win)\nAnd I'm fearful that he's inside me (he is our champion), yeah!\n\nWe've got the American Jesus\nSee him on the interstate (we've got the American Jesus)\nWe've got the American Jesus\nExercising his authority\nWe've got the American Jesus\nBolstering national faith (we've got the American Jesus)\nWe've got the American Jesus\nOverwhelming millions every day (ah ah ah), yeah!\n\nOne nation under God\nOne nation under God\nOne nation under God\nOne nation under God\nOne nation under God\nOne nation under God\nOne nation under God\nOne nation under God\nOne nation under God\nOne nation under God",
-      chanson25: "Stickin In my Eye\n\nWhen I look 'round, I only see outta one eye\nAs the smoke surrounds my head, the sauna\nI hear the voices, but I can't make out their words\nSaying things, saying things that\n\nI got something sticking in my eye\nGot something sticking in my eye\nGot something sticking in my eye\n\nI feel unusual from thinking\nAbout the underground decay, God help me\nKill beneath the camera, watch the world begin to cry\nIt's not from pity, it comes from\nWhat's been sticking in my eye\n\nGot something sticking in my eye\nGot something sticking in my eye\nGot something sticking in my eye\nGot something sticking in\nGot something sticking in\nGot something sticking in my eye",
-      chanson26: "Los Angeles is Burning\n\nSomewhere high in the desert, near a curtain of a blue\nSaint Ann's skirts are billowing\nBut down here in the city of limelights\nThe fans of Santa Ana are withering\n\nAnd you can't deny the living is easy\nIf you never look behind the scenery\nIt's showtime for dry climes\nAnd bedlam is dreaming of rain\n\nWhen the hills of Los Angeles are burning\nPalm trees are candles in the murder wind\nSo many lives are on the breeze\nEven the stars are ill at ease\nAnd Los Angeles is burning\n\nThis is not a test\nOf the emergency broadcast system\nWhere Malibu fires and radio towers\nConspire to dance again\n\nAnd I cannot believe the media Mecca\nThey're only trying to peddle reality\nCatch it on prime time, story at nine\nThe whole world is going insane\n\nWhen the hills of Los Angeles are burning\nPalm trees are candles in the murder wind\nSo many lives are on the breeze\nEven the stars are ill at ease\nAnd Los Angeles is burning\n\nA placard reads, The end of days\nJacaranda boughs are bending in the haze\nMore a question than a curse\nHow could hell be any worse?\nThe flames are starting\nThe camera's running\nSo take warning\n\nWhen the hills of Los Angeles are burning\nPalm trees are candles in the murder wind\nSo many lives are on the breeze\nEven the stars are ill at ease\nAnd Los Angeles is burning",
+    <div class="section-head">
+      <div>
+        <div class="kicker">02 / Écouter & regarder</div>
+        <h2>Media</h2>
+      </div>
 
-    };
+      <p class="section-note">
+        Un point de ralliement pour les vidéos,
+        les morceaux et les images du groupe.
+      </p>
+    </div>
 
-    const grid = document.getElementById("grid");
+    <div class="media-strip">
 
-    chansons.forEach((c, index) => {
-      const div = document.createElement("div");
-      div.className = "card";
-      div.innerHTML = `<span class="album-number">${index + 1}</span><img src="${c.image}"><p>${c.titre}</p>`;
-      div.onclick = () => {
-        currentSongNumber = index + 1;
-        document.getElementById("currentSongNumberDisplay").textContent = `Chanson no ${currentSongNumber}`;
-        const lyricsDiv = document.getElementById("lyrics");
-        lyricsDiv.textContent = paroles[c.id];
-        document.getElementById("ytLink").href = c.yt || "#";
-        document.getElementById("gvLink").href = c.gv || "#";
-        document.getElementById("bvLink").href = c.bv || "#";
-        document.getElementById("guitarLink").href = c.guitar || "#";
-        document.getElementById("bassLink").href = c.bass || "#";
+      <div class="media-panel">
+        <div class="kicker">Le son avant tout</div>
+        <h3>Monte le volume.<br>Fais du bruit.</h3>
+        <p>
+          Retrouvez les morceaux et les contenus
+          du groupe sur nos plateformes.
+        </p>
+        <a class="cta secondary" href="videos-spectacle.html">
+          Voir les vid&#233;os du spectacle &#8599;
+        </a>
+      </div>
 
-       const introLink = document.getElementById("introLink");
+      <div class="media-panel">
+        <div class="kicker">Collection complète</div>
+        <h3>La set list</h3>
+        <p>
+          Paroles, pochettes, liens YouTube et tablatures
+          regroupés dans votre espace de chansons.
+        </p>
 
-       if (c.intro) {
-           introLink.href = c.intro;
-           introLink.style.display = "flex";
-       } else {
-           introLink.style.display = "none";
-       }
+        <a class="cta secondary" href="setlist.html">
+          Ouvrir la collection ↗
+        </a>
+      </div>
 
-        // Scroll automatique vers les paroles
-        setTimeout(() => {
-          document.querySelector(".lyrics-section").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
-        }, 50);
+    </div>
+  </section>
 
-        backToTopBtn.style.display = "inline-block";
-      };
-      grid.appendChild(div);
-    });
-  </script>
+  <section class="section contact" id="contact">
+
+    <div>
+      <div class="kicker">03 / Entrer en contact</div>
+      <h2>Du bruit à faire?<br>On est là.</h2>
+    </div>
+
+    <a href="mailto:contact@lesphalangesquiderangent.com">
+      ÉCRIVEZ-NOUS ↗
+    </a>
+
+  </section>
+
+</main>
+
+<footer>
+  <span>© <span id="year"></span> Les Phalanges qui dérangent</span>
+  <span>Punk attitude · Thrash energy</span>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
 
 </body>
-
 </html>

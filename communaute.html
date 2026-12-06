@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b0a">
+  <title>Communaut&eacute; — Les Phalanges qui d&eacute;rangent</title>
+  <style>
+    :root { --green:#b7ff38; --red:#ff3945; --muted:#b8c0b8; --border:rgba(255,255,255,.17); }
+    * { box-sizing:border-box; }
+    body { margin:0; color:#f5f7f2; font-family:Arial,Helvetica,sans-serif; background:#090b0a url("./Photo du groupe1 sans triangle.png") center/cover fixed no-repeat; }
+    a { color:inherit; text-decoration:none; }
+    .page-shell { min-height:100vh; background:rgba(8,10,9,.8); }
+    .topline,.main-nav,main,footer { width:min(1180px,calc(100% - 40px)); margin-inline:auto; }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:24px 0 18px; }
+    .brand { display:flex; align-items:center; gap:12px; min-width:0; color:inherit; text-decoration:none; font-size:12px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; }
+    .brand-logo { width:44px; height:52px; object-fit:contain; flex:0 0 auto; }
+    .brand-copy { display:flex; flex-direction:column; gap:0; min-width:0; }
+    .brand-copy strong { color:#fff; font-size:12px; letter-spacing:inherit; line-height:normal; font-weight:900; }
+    .brand-copy small { display:block; margin-top:5px; color:var(--muted); font-size:9px; letter-spacing:.16em; font-weight:400; }
+    .music-link { display:inline-flex; align-items:center; gap:8px; padding:10px 15px; border:1px solid rgba(183,255,56,.38); border-radius:999px; color:var(--green); background:rgba(183,255,56,.08); text-decoration:none; font-size:13px; font-weight:800; transition:.2s ease; }
+    .music-link:hover { background:var(--green); color:#10130c; transform:translateY(-2px); }
+    .main-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:7px; padding:7px; border:1px solid var(--border); border-radius:18px; background:rgba(15,19,17,.58); backdrop-filter:blur(22px); box-shadow:0 12px 50px rgba(0,0,0,.28); }
+    .main-nav a { padding:13px 16px; border-radius:12px; color:#e5e9e3; font-size:10px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; transition:.2s; }
+    .main-nav a:hover,.main-nav a.active { color:var(--green); background:rgba(183,255,56,.12); }
+    .intro { padding:64px 0 30px; }
+    .eyebrow { color:var(--green); font-size:10px; font-weight:900; letter-spacing:.28em; text-transform:uppercase; }
+    h1 { margin:16px 0; font-size:clamp(44px,8vw,88px); line-height:.92; letter-spacing:-.07em; text-transform:uppercase; }
+    .intro p { max-width:650px; color:#c3cbc3; line-height:1.7; }
+    .fan-layout { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding:12px 0 70px; }
+    .panel { min-width:0; padding:clamp(20px,3vw,30px); border:1px solid var(--border); border-radius:20px; background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018)); backdrop-filter:blur(18px); box-shadow:0 14px 45px rgba(0,0,0,.2); }
+    .panel.wide { grid-column:1/-1; }
+    .panel-kicker { color:var(--green); font-size:9px; font-weight:900; letter-spacing:.22em; text-transform:uppercase; }
+    h2 { margin:10px 0 12px; font-size:clamp(24px,3vw,34px); line-height:1.05; text-transform:uppercase; }
+    .panel-copy,.help { color:var(--muted); font-size:13px; line-height:1.65; }
+    label { display:block; margin:12px 0 6px; color:#e7eae4; font-size:11px; font-weight:800; letter-spacing:.06em; }
+    input[type="email"],input[type="text"],textarea { width:100%; padding:12px 13px; border:1px solid rgba(255,255,255,.18); border-radius:10px; outline:none; background:rgba(4,6,5,.58); color:#f5f7f2; font:inherit; }
+    input:focus,textarea:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(183,255,56,.12); }
+    .check-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 14px; margin:12px 0 18px; }
+    .check-option { display:flex; align-items:center; gap:9px; margin:5px 0; color:#d4d9d1; font-size:12px; font-weight:600; letter-spacing:0; }
+    input[type="checkbox"],input[type="radio"] { accent-color:var(--green); }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 17px; border:0; border-radius:11px; background:var(--green); color:#10140b; font-size:10px; font-weight:950; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:.2s; }
+    .button:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    .status { min-height:20px; margin:12px 0 0; color:var(--green); font-size:12px; line-height:1.5; }
+    .poll-options { display:grid; gap:7px; margin:17px 0; }
+    .poll-option { display:flex; align-items:center; gap:10px; padding:11px 12px; border:1px solid rgba(255,255,255,.12); border-radius:11px; background:rgba(3,5,4,.32); color:#eef0ec; font-size:13px; cursor:pointer; }
+    .poll-option:hover { border-color:rgba(183,255,56,.45); }
+    .poll-results { display:none; gap:9px; margin-top:18px; }
+    .poll-results.visible { display:grid; }
+    .result-row { display:grid; grid-template-columns:1fr auto; gap:5px 12px; color:#dce1da; font-size:11px; }
+    .result-track { grid-column:1/-1; height:6px; overflow:hidden; border-radius:9px; background:rgba(255,255,255,.1); }
+    .result-fill { display:block; width:0; height:100%; border-radius:9px; background:linear-gradient(90deg,var(--green),#73c900); transition:width .35s; }
+    .badge-current { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:18px 0; padding:16px; border:1px solid rgba(183,255,56,.35); border-radius:14px; background:rgba(183,255,56,.08); }
+    .badge-name { color:var(--green); font-size:17px; font-weight:950; text-transform:uppercase; }
+    .points { color:#f4f4ee; font-size:11px; }
+    .tiers { display:grid; gap:9px; }
+    .tier { padding:13px 14px; border:1px solid rgba(255,255,255,.11); border-radius:12px; background:rgba(5,7,6,.34); }
+    .tier strong { display:block; margin-bottom:5px; color:#f4f4ee; font-size:12px; text-transform:uppercase; }
+    .tier span { color:var(--muted); font-size:11px; line-height:1.5; }
+    .comments-list { display:grid; gap:10px; margin-top:22px; }
+    .comment { padding:14px 15px; border-left:2px solid rgba(183,255,56,.65); border-radius:0 12px 12px 0; background:rgba(4,6,5,.42); }
+    .comment-head { display:flex; justify-content:space-between; gap:10px; margin-bottom:7px; color:var(--green); font-size:11px; font-weight:900; }
+    .comment-date { color:#828b83; font-size:10px; font-weight:500; }
+    .comment-text { margin:0; color:#e0e3dd; font-size:13px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
+    footer { display:flex; justify-content:space-between; gap:16px; padding:22px 0 26px; border-top:1px solid rgba(255,255,255,.1); color:#858e86; font-size:9px; letter-spacing:.16em; text-transform:uppercase; }
+    @media(max-width:760px) { .fan-layout { grid-template-columns:1fr; } .panel.wide { grid-column:auto; } .topline { align-items:flex-start; flex-direction:column; } }
+    @media(max-width:520px) { .topline,.main-nav,main,footer { width:calc(100% - 28px); } .main-nav { justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto; } .main-nav a { padding:11px 12px; white-space:nowrap; } .intro { padding-top:48px; } .check-grid { grid-template-columns:1fr; } footer { flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topline">
+      <a class="brand" href="index.html#home">
+        <img class="brand-logo" src="Droitdoigt.png" alt="Logo Les Phalanges qui d&eacute;rangent">
+        <span class="brand-copy"><strong>Les Phalanges<br>qui d&eacute;rangent</strong><small>Punk underground &middot; Thrash metal</small></span>
+      </a>
+      <a class="music-link" href="https://music.youtube.com/playlist?list=PL6-0Gr86klS1HT8GSraZ6PHCoPvPR855X" target="_blank" rel="noopener">&#9835; YouTube Music</a>
+    </header>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#news">News</a>
+      <a class="active" href="communaute.html" aria-current="page">Communaut&eacute;</a>
+      <a href="setlist.html">Set List</a>
+      <a href="index.html#media">Media</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <main>
+      <section class="intro">
+        <span class="eyebrow">La gang des Phalanges</span>
+        <h1>Le bruit est<br>meilleur ensemble.</h1>
+        <p>Abonne-toi aux nouvelles qui t&rsquo;int&eacute;ressent, vote pour la prochaine setlist et participe &agrave; la communaut&eacute; pour faire monter ton badge de fan.</p>
+      </section>
+
+      <div class="fan-layout">
+        <section class="panel wide" id="abonnement">
+          <span class="panel-kicker">Rester dans la loop</span>
+          <h2>Choisis tes notifications</h2>
+          <p class="panel-copy">Indique les nouvelles que tu veux suivre. Le bouton pr&eacute;pare un courriel d&rsquo;abonnement avec tes choix.</p>
+          <form id="subscribe-form">
+            <label for="fan-email">Ton courriel</label>
+            <input id="fan-email" name="email" type="email" autocomplete="email" required placeholder="toi@exemple.com">
+            <div class="check-grid" role="group" aria-label="Sections &agrave; suivre">
+              <label class="check-option"><input type="checkbox" name="section" value="News et annonces" checked> News et annonces</label>
+              <label class="check-option"><input type="checkbox" name="section" value="Spectacles"> Spectacles</label>
+              <label class="check-option"><input type="checkbox" name="section" value="Set List"> Set List</label>
+              <label class="check-option"><input type="checkbox" name="section" value="Coulisses"> Coulisses</label>
+              <label class="check-option"><input type="checkbox" name="section" value="Boutique"> Boutique</label>
+            </div>
+            <button class="button" type="submit">Pr&eacute;parer mon abonnement &#8599;</button>
+            <p class="status" id="subscribe-status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel" id="sondage">
+          <span class="panel-kicker">Sondage 001 · Set List</span>
+          <h2>Quelle chanson veux-tu dans la prochaine setlist?</h2>
+          <form id="poll-form">
+            <div class="poll-options">
+              <label class="poll-option"><input type="radio" name="song" value="raining-blood" required> Raining Blood — Slayer</label>
+              <label class="poll-option"><input type="radio" name="song" value="smooth-criminal"> Smooth Criminal</label>
+              <label class="poll-option"><input type="radio" name="song" value="walk-among-us"> Walk Among Us — Misfits</label>
+              <label class="poll-option"><input type="radio" name="song" value="i-wanna-be-sedated"> I Wanna Be Sedated — Ramones</label>
+              <label class="poll-option"><input type="radio" name="song" value="1979"> 1979 — Smashing Pumpkins</label>
+            </div>
+            <button class="button" id="vote-button" type="submit">Voter pour ma toune</button>
+            <p class="status" id="poll-status" aria-live="polite"></p>
+          </form>
+          <div class="poll-results" id="poll-results" aria-label="R&eacute;sultats du sondage">
+            <div class="result-row" data-result="raining-blood"><span>Raining Blood — Slayer</span><strong>0%</strong><div class="result-track"><i class="result-fill"></i></div></div>
+            <div class="result-row" data-result="smooth-criminal"><span>Smooth Criminal</span><strong>0%</strong><div class="result-track"><i class="result-fill"></i></div></div>
+            <div class="result-row" data-result="walk-among-us"><span>Walk Among Us — Misfits</span><strong>0%</strong><div class="result-track"><i class="result-fill"></i></div></div>
+            <div class="result-row" data-result="i-wanna-be-sedated"><span>I Wanna Be Sedated — Ramones</span><strong>0%</strong><div class="result-track"><i class="result-fill"></i></div></div>
+            <div class="result-row" data-result="1979"><span>1979 — Smashing Pumpkins</span><strong>0%</strong><div class="result-track"><i class="result-fill"></i></div></div>
+          </div>
+        </section>
+
+        <section class="panel" id="badges">
+          <span class="panel-kicker">Chaque participation compte</span>
+          <h2>Ton grade de fan</h2>
+          <p class="panel-copy">Un vote compte pour une participation. Un commentaire par jour ajoute aussi une participation.</p>
+          <div class="badge-current"><span class="badge-name" id="badge-name">Recrue</span><strong class="points"><span id="fan-points">0</span> participation(s)</strong></div>
+          <div class="tiers">
+            <div class="tier"><strong>Recrue · 0 &agrave; 2</strong><span>Participe aux sondages et d&eacute;couvre la communaut&eacute;.</span></div>
+            <div class="tier"><strong>Fan fid&egrave;le · 3 &agrave; 7</strong><span>Acc&egrave;s prioritaire aux nouveaut&eacute;s de la boutique.</span></div>
+            <div class="tier"><strong>Phalange d&rsquo;&eacute;lite · 8 et plus</strong><span>Offres boutique exclusives r&eacute;serv&eacute;es aux fans les plus actifs.</span></div>
+          </div>
+          <p class="help">Les avantages commerciaux seront annonc&eacute;s par le groupe lorsqu&rsquo;ils seront activ&eacute;s.</p>
+        </section>
+
+        <section class="panel wide" id="commentaires">
+          <span class="panel-kicker">Le micro est &agrave; vous</span>
+          <h2>Commentaires des fans</h2>
+          <form id="comment-form">
+            <label for="comment-name">Ton nom ou surnom</label>
+            <input id="comment-name" name="name" type="text" maxlength="40" required placeholder="Ton nom de sc&egrave;ne">
+            <label for="comment-message">Ton commentaire</label>
+            <textarea id="comment-message" name="message" rows="4" maxlength="500" required placeholder="Une toune &agrave; proposer, un souvenir du show, un mot pour le groupe..."></textarea>
+            <button class="button" type="submit">Publier le commentaire</button>
+            <p class="status" id="comment-status" aria-live="polite"></p>
+          </form>
+          <div class="comments-list" id="comments-list" aria-live="polite"></div>
+          <p class="help">Pour l&rsquo;instant, votes et commentaires sont sauvegard&eacute;s sur cet appareil. Ils ne sont pas encore partag&eacute;s avec les autres visiteurs.</p>
+        </section>
+      </div>
+    </main>
+    <footer><span>&copy; <span id="year"></span> Les Phalanges qui d&eacute;rangent</span><span>Punk attitude &middot; Thrash energy</span></footer>
+  </div>
+  <script>
+    const fanPointsKey = "phalangesFanPoints";
+    const pollVotesKey = "phalangesSetlistPollVotes";
+    const pollChoiceKey = "phalangesSetlistPollChoice";
+    const commentsKey = "phalangesFanComments";
+    const pollOptions = ["raining-blood", "smooth-criminal", "walk-among-us", "i-wanna-be-sedated", "1979"];
+
+    function readStoredJson(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; }
+      catch (error) { return fallback; }
+    }
+    function addParticipation() {
+      const points = Number(localStorage.getItem(fanPointsKey) || 0) + 1;
+      localStorage.setItem(fanPointsKey, String(points));
+      renderBadge();
+    }
+    function renderBadge() {
+      const points = Number(localStorage.getItem(fanPointsKey) || 0);
+      document.getElementById("fan-points").textContent = String(points);
+      document.getElementById("badge-name").textContent = points >= 8 ? "Phalange d\u2019\u00e9lite" : points >= 3 ? "Fan fid\u00e8le" : "Recrue";
+    }
+
+    function renderPollResults() {
+      const votes = readStoredJson(pollVotesKey, Object.fromEntries(pollOptions.map(id => [id, 0])));
+      const total = pollOptions.reduce((sum, id) => sum + (Number(votes[id]) || 0), 0);
+      document.getElementById("poll-results").classList.add("visible");
+      pollOptions.forEach(id => {
+        const row = document.querySelector(`[data-result="${id}"]`);
+        const percent = total ? Math.round((Number(votes[id] || 0) / total) * 100) : 0;
+        row.querySelector("strong").textContent = `${percent}%`;
+        row.querySelector(".result-fill").style.width = `${percent}%`;
+      });
+    }
+    const priorChoice = localStorage.getItem(pollChoiceKey);
+    if (priorChoice) {
+      document.getElementById("vote-button").disabled = true;
+      document.querySelectorAll('input[name="song"]').forEach(input => {
+        input.disabled = true;
+        input.checked = input.value === priorChoice;
+      });
+      document.getElementById("poll-status").textContent = "Ton vote est d\u00e9j\u00e0 enregistr\u00e9 dans ce navigateur.";
+      renderPollResults();
+    }
+    document.getElementById("poll-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const choice = new FormData(event.currentTarget).get("song");
+      if (!choice || localStorage.getItem(pollChoiceKey)) return;
+      const votes = readStoredJson(pollVotesKey, Object.fromEntries(pollOptions.map(id => [id, 0])));
+      votes[choice] = (Number(votes[choice]) || 0) + 1;
+      localStorage.setItem(pollVotesKey, JSON.stringify(votes));
+      localStorage.setItem(pollChoiceKey, choice);
+      document.querySelectorAll('input[name="song"]').forEach(input => input.disabled = true);
+      document.getElementById("vote-button").disabled = true;
+      document.getElementById("poll-status").textContent = "Merci ! Ton vote est enregistr\u00e9.";
+      addParticipation();
+      renderPollResults();
+    });
+
+    function renderComments() {
+      const comments = readStoredJson(commentsKey, []);
+      const list = document.getElementById("comments-list");
+      list.replaceChildren();
+      comments.slice().reverse().forEach(comment => {
+        const article = document.createElement("article");
+        article.className = "comment";
+        const head = document.createElement("div");
+        head.className = "comment-head";
+        const author = document.createElement("span");
+        author.textContent = comment.name;
+        const date = document.createElement("time");
+        date.className = "comment-date";
+        date.textContent = comment.date;
+        head.append(author, date);
+        const body = document.createElement("p");
+        body.className = "comment-text";
+        body.textContent = comment.message;
+        article.append(head, body);
+        list.appendChild(article);
+      });
+    }
+    document.getElementById("comment-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const name = form.elements.name.value.trim();
+      const message = form.elements.message.value.trim();
+      if (!name || !message) return;
+      const comments = readStoredJson(commentsKey, []);
+      comments.push({ name, message, date: new Date().toLocaleDateString("fr-CA") });
+      localStorage.setItem(commentsKey, JSON.stringify(comments.slice(-50)));
+      const today = new Date().toISOString().slice(0, 10);
+      if (localStorage.getItem("phalangesCommentPointDate") !== today) {
+        localStorage.setItem("phalangesCommentPointDate", today);
+        addParticipation();
+      }
+      form.reset();
+      document.getElementById("comment-status").textContent = "Commentaire ajout\u00e9 sur cet appareil.";
+      renderComments();
+    });
+
+    document.getElementById("subscribe-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const email = form.elements.email.value.trim();
+      const sections = [...form.querySelectorAll('input[name="section"]:checked')].map(input => input.value);
+      if (!sections.length) {
+        document.getElementById("subscribe-status").textContent = "Choisis au moins une section \u00e0 suivre.";
+        return;
+      }
+      const subject = encodeURIComponent("Demande d\u2019abonnement - Les Phalanges qui d\u00e9rangent");
+      const body = encodeURIComponent(`Je souhaite recevoir les nouvelles pour : ${sections.join(", ")}.\nMon courriel : ${email}`);
+      document.getElementById("subscribe-status").textContent = "Ton application courriel va s\u2019ouvrir. Envoie le message pour transmettre ta demande au groupe.";
+      window.location.href = `mailto:contact@lesphalangesquiderangent.com?subject=${subject}&body=${body}`;
+    });
+
+    renderBadge();
+    renderComments();
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
